@@ -1,11 +1,13 @@
 ---
 import { benchNotes } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <section id="notes" class="notes reveal" aria-labelledby="notes-title" style="scroll-margin-top: 5rem">
+  <img class="side-protein left" src={`${base}images/vit1-6iu3.webp`} alt="" aria-hidden="true" loading="lazy" />
   <div class="section-head">
     <span class="chapter-word">chapter</span>
-    <span class="chapter-num">05</span>
+    <span class="chapter-num">06</span>
     <h2 id="notes-title" class="section-title">Bench Notes</h2>
     <p class="section-sub">Latest addition first — what was recently added, finished, or is being read and written.</p>
   </div>
@@ -28,7 +30,9 @@ import { benchNotes } from '../data/site';
 </section>
 
 <style>
-  .notes { max-width: 72rem; margin: 0 auto; padding: 1rem 1.5rem 3.5rem; }
+  .notes { position: relative; max-width: 72rem; margin: 0 auto; padding: 1rem 1.5rem 3.5rem; }
+  .side-protein { position: absolute; top: 7rem; left: -1.5rem; width: 10rem; height: auto; opacity: .45; pointer-events: none; user-select: none; }
+  @media (max-width: 1240px) { .side-protein { display: none; } }
   .section-head { text-align: center; margin-bottom: 1.6rem; }
   .chapter-word { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; color: var(--orange); margin-right: .4rem; }
   .chapter-num { font-family: 'Barlow Condensed', sans-serif; font-size: 3.4rem; font-weight: 700; color: var(--orange); line-height: 1; vertical-align: -0.35rem; }

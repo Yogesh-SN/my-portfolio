@@ -77,6 +77,7 @@ const stageBadge: Record<string, string> = {
 
 <template>
   <section id="projects" class="projects reveal" aria-labelledby="projects-title" style="scroll-margin-top: 5rem">
+    <img class="side-protein right" :src="imgSrc('/images/vit1-6iu3.webp')" alt="" aria-hidden="true" loading="lazy" />
     <div class="section-head">
       <span class="chapter-word">chapter</span>
       <span class="chapter-num">03</span>
@@ -90,29 +91,28 @@ const stageBadge: Record<string, string> = {
     <!-- Diverging pathway (desktop) -->
     <div class="pathway-diagram" aria-hidden="true">
       <svg viewBox="0 0 960 170" fill="none" class="diagram-desktop">
-        <path class="arrow-shaft" d="M480 8 L480 152" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round"/>
-        <path class="arrow-head" d="M474 144 L480 155 L486 144" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="arrow-shaft" d="M480 38 C410 58, 250 68, 170 150" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round"/>
-        <path class="arrow-head" d="M166 140 L168 153 L179 148" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="arrow-shaft" d="M480 38 C550 58, 710 68, 790 150" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round"/>
-        <path class="arrow-head" d="M781 148 L792 153 L794 140" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="arrow-shaft" d="M480 30 L480 80" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="arrow-shaft" d="M478 78 C380 94, 260 108, 182 148" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="arrow-head" d="M168 140 L176 154 L189 146" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="arrow-shaft" d="M482 78 C580 94, 700 108, 778 148" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="arrow-head" d="M771 146 L784 154 L792 140" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         <g class="enzyme-label-group">
-          <rect x="150" y="52" width="196" height="22" rx="3" fill="#fce0ec"/>
-          <text x="248" y="67" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">structural_genomics_kinase</text>
+          <rect x="138" y="62" width="196" height="22" rx="3" fill="#fce0ec"/>
+          <text x="236" y="77" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">structural_genomics_kinase</text>
         </g>
         <g class="enzyme-label-group">
-          <rect x="496" y="88" width="196" height="22" rx="3" fill="#fce0ec"/>
-          <text x="594" y="103" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">metabolic_flux_transferase</text>
+          <rect x="486" y="118" width="196" height="22" rx="3" fill="#fce0ec"/>
+          <text x="584" y="133" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">metabolic_flux_transferase</text>
         </g>
         <g class="enzyme-label-group">
-          <rect x="614" y="52" width="184" height="22" rx="3" fill="#fce0ec"/>
-          <text x="706" y="67" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">network_pharmacology_polymerase</text>
+          <rect x="628" y="44" width="184" height="22" rx="3" fill="#fce0ec"/>
+          <text x="720" y="59" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">network_pharmacology_polymerase</text>
         </g>
-        <text x="480" y="24" text-anchor="middle" fill="#0b4f8a" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="2">PROFILE</text>
+        <text x="480" y="20" text-anchor="middle" fill="#0b4f8a" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="2">PROFILE</text>
       </svg>
       <svg viewBox="0 0 240 70" fill="none" class="diagram-mobile">
-        <path class="arrow-shaft" d="M120 4 L120 62" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round"/>
-        <path class="arrow-head" d="M114 54 L120 65 L126 54" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="arrow-shaft" d="M120 4 L120 62" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="arrow-head" d="M113 53 L120 65 L127 53" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         <g class="enzyme-label-group">
           <rect x="132" y="24" width="104" height="20" rx="3" fill="#fce0ec"/>
           <text x="184" y="38" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="10.5" font-style="italic" font-weight="600">branch_pathway</text>
@@ -158,7 +158,7 @@ const stageBadge: Record<string, string> = {
           :data-project="p.id"
           @click="openProject(p.id, $event.currentTarget as HTMLElement)"
         >
-          Open mechanism sheet
+          View mechanism sheet
           <span aria-hidden="true">→</span>
         </button>
       </article>
@@ -213,9 +213,12 @@ const stageBadge: Record<string, string> = {
               <span v-if="i < (selected.stages?.length ?? 0) - 1" class="stage-arrow" aria-hidden="true">↓</span>
             </li>
           </ol>
-          <p class="caveat">
+          <p v-if="selected.id === 'jatamansi-interactomics'" class="caveat">
             Stages 6–8 are planned: no target-prediction, network or docking results exist yet.
             ADMET outputs are model predictions, not measurements, and are not evidence of efficacy.
+          </p>
+          <p v-else class="caveat">
+            Stages marked planned have no results yet — predictions are labelled as predictions until validated.
           </p>
         </template>
 
@@ -232,7 +235,11 @@ const stageBadge: Record<string, string> = {
 </template>
 
 <style scoped>
-.projects { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1.5rem 3.5rem; }
+.projects { position: relative; max-width: 72rem; margin: 0 auto; padding: 1.5rem 1.5rem 3.5rem; }
+.side-protein { position: absolute; top: 5rem; width: 10rem; height: auto; opacity: .45; pointer-events: none; user-select: none; z-index: 0; }
+.side-protein.right { right: -2rem; }
+.projects > * { position: relative; z-index: 1; }
+@media (max-width: 1240px) { .side-protein { display: none; } }
 .section-head { text-align: center; margin-bottom: 1rem; }
 .chapter-word { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; color: var(--orange); text-transform: lowercase; margin-right: .4rem; }
 .chapter-num { font-family: 'Barlow Condensed', sans-serif; font-size: 3.4rem; font-weight: 700; color: var(--orange); line-height: 1; vertical-align: -0.35rem; }

@@ -102,15 +102,15 @@ html.js .reveal:not(.in) .enzyme-label-group { opacity: 0; }
 .animate-scroll-cue { animation: gentlePulse 2.2s ease-in-out infinite; }
 
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1.2deg); }
+  0%, 100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-16px) rotate(5deg); }
 }
 @keyframes floatReverse {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(8px) rotate(-1.2deg); }
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(13px) rotate(-5deg); }
 }
-.protein-float-a { animation: floatSlow 9s ease-in-out infinite; }
-.protein-float-b { animation: floatReverse 11s ease-in-out infinite; }
+.protein-float-a { animation: floatSlow 5.5s ease-in-out infinite; }
+.protein-float-b { animation: floatReverse 6.5s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

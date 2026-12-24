@@ -4,10 +4,11 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Profile from '../components/Profile.astro';
 import ProjectExplorer from '../components/ProjectExplorer.vue';
+import CourseWork from '../components/CourseWork.vue';
 import ReactionTimeline from '../components/ReactionTimeline.vue';
 import BenchNotes from '../components/BenchNotes.astro';
 import Footer from '../components/Footer.astro';
-import { projects, reactions } from '../data/site';
+import { projects, reactions, coursework } from '../data/site';
 ---
 
 <Layout>
@@ -16,6 +17,7 @@ import { projects, reactions } from '../data/site';
     <Hero />
     <Profile />
     <ProjectExplorer projects={projects} baseUrl={import.meta.env.BASE_URL.replace(/\/?$/, '/')} client:load />
+    <CourseWork coursework={coursework} baseUrl={import.meta.env.BASE_URL.replace(/\/?$/, '/')} client:load />
     <ReactionTimeline reactions={reactions} client:load />
     <BenchNotes />
   </main>

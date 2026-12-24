@@ -4,6 +4,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <section id="overview" class="section reveal" style="scroll-margin-top: 5rem">
+  <img class="side-protein right" src={`${base}images/hero-top-left.webp`} alt="" aria-hidden="true" loading="lazy" />
   <div class="figure-box">
     <div class="figure-head">
       <h2>
@@ -15,8 +16,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <p class="lede">
       Dual-degree undergraduate bridging <strong>wet-lab biotechnology</strong> with
       <strong>bioinformatics, metabolic modelling and data science</strong> — currently
-      working on protein engineering &amp; genome-scale metabolic modelling in
-      cyanobacteria, and writing a review on plant &amp; alternative proteins.
+      working on genome-scale metabolic modelling in cyanobacteria (with a protein
+      engineering problem planned next), and writing a review on plant &amp; alternative proteins.
     </p>
 
     <div class="stats">
@@ -75,7 +76,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 </section>
 
 <style>
-  .section { max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+  .section { position: relative; max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+.side-protein { position: absolute; top: 6rem; right: -1.5rem; width: 10rem; height: auto; opacity: .45; pointer-events: none; user-select: none; }
+@media (max-width: 1240px) { .side-protein { display: none; } }
   .figure-box {
     max-width: 56rem; margin: 0 auto;
     background: rgba(255,255,255,.65);

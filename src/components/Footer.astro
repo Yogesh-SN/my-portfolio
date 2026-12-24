@@ -7,18 +7,18 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <div class="footer-inner">
     <div class="converge" aria-hidden="true">
       <svg viewBox="0 0 960 110" fill="none" class="converge-desktop">
-        <path class="arrow-shaft" d="M165 6 C235 70, 415 76, 480 88" stroke="#1e1e1e" stroke-width="1.5" stroke-linecap="round"/>
-        <path class="arrow-shaft" d="M795 6 C725 70, 545 76, 480 88" stroke="#1e1e1e" stroke-width="1.5" stroke-linecap="round"/>
-        <path class="arrow-shaft" d="M480 6 L480 100" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round"/>
-        <path class="arrow-head" d="M474 93 L480 103 L486 93" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="arrow-shaft" d="M165 6 C235 70, 415 76, 480 88" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="arrow-shaft" d="M795 6 C725 70, 545 76, 480 88" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="arrow-shaft" d="M480 6 L480 100" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="arrow-head" d="M473 92 L480 104 L487 92" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         <g class="enzyme-label-group">
           <rect x="494" y="46" width="150" height="22" rx="3" fill="#fce0ec"/>
           <text x="569" y="61" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">collaboration_ligase</text>
         </g>
       </svg>
       <svg viewBox="0 0 256 66" fill="none" class="converge-mobile">
-        <path class="arrow-shaft" d="M128 4 L128 58" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round"/>
-        <path class="arrow-head" d="M122 50 L128 61 L134 50" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="arrow-shaft" d="M128 4 L128 58" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="arrow-head" d="M121 49 L128 62 L135 49" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         <g class="enzyme-label-group">
           <rect x="138" y="22" width="116" height="20" rx="3" fill="#fce0ec"/>
           <text x="196" y="36" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="10.5" font-style="italic" font-weight="600">collaboration_ligase</text>
@@ -28,7 +28,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
     <div class="footer-main">
       <div>
-        <p class="footer-chapter"><span>chapter</span> 06</p>
+        <p class="footer-chapter"><span>chapter</span> 07</p>
         <h2 class="footer-title">Correspondence</h2>
         <p class="footer-text">
           Interested in biotechnology research, computational modelling, or a collaboration?
@@ -46,6 +46,15 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <a class="btn-outline" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn-outline" href={`${base}${profile.cvPath.slice(1)}`} target="_blank" rel="noopener">CV (PDF)</a>
       </nav>
+    </div>
+
+    <div class="footer-sources">
+      <span class="sources-label">Sources &amp; cover art:</span>
+      <span>
+        Hero cover art — human oxyhaemoglobin tetramer (PDB <a href="https://www.rcsb.org/structure/1GZX" target="_blank" rel="noopener">1GZX</a>),
+        rendered in PyMOL for this portfolio. EgVIT1 render (PDB <a href="https://www.rcsb.org/structure/6IU3" target="_blank" rel="noopener">6IU3</a>) likewise
+        rendered in PyMOL from RCSB coordinates. Project write-ups link to their source documents (Google Docs/Slides, Canva, Colab, GitHub, PDB).
+      </span>
     </div>
 
     <div class="footer-base">
@@ -75,6 +84,13 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .btn-primary:hover { background: var(--blue-light); }
   .btn-outline { border: 1px solid var(--blue); color: var(--blue); text-decoration: none; padding: .55rem 1rem; border-radius: 2px; }
   .btn-outline:hover { background: rgba(11,79,138,.08); }
+
+  .footer-sources {
+    margin-top: 1.4rem; padding-top: .9rem; border-top: 1px solid rgba(201,192,158,.6);
+    font-size: .7rem; color: rgba(30,30,30,.6); line-height: 1.6;
+  }
+  .sources-label { font-family: 'Inter Variable', Inter, sans-serif; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-right: .35rem; }
+  .footer-sources a { color: rgba(11,79,138,.8); }
 
   .footer-base {
     margin-top: 1.6rem; padding-top: .9rem; border-top: 1px solid rgba(201,192,158,.6);
