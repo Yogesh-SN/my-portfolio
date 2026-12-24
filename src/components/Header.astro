@@ -1,0 +1,66 @@
+---
+const links = [
+  { href: '#overview', label: 'Overview' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#reactions', label: 'Reactions' },
+  { href: '#notes', label: 'Bench Notes' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      Yogesh Singh Negi <span class="brand-sep">·</span> <span class="brand-ed">Portfolio</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <details class="mobile-menu">
+      <summary aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </summary>
+      <nav aria-label="Mobile">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--blue); color: #fff;
+    box-shadow: 0 1px 3px rgba(11, 79, 138, .25);
+  }
+  .header-inner {
+    max-width: 72rem; margin: 0 auto; padding: 0 1.5rem;
+    height: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    position: relative;
+  }
+  .brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: rgba(255,255,255,.95); text-decoration: none; white-space: nowrap;
+  }
+  .brand:hover { color: #fff; }
+  .brand-sep { color: rgba(255,255,255,.5); margin: 0 .25rem; }
+  .brand-ed { color: var(--cream); }
+  .nav-desktop { display: flex; gap: 1.5rem; font-family: 'Inter Variable', Inter, sans-serif; font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+  .nav-desktop a { color: rgba(255,255,255,.85); text-decoration: none; }
+  .nav-desktop a:hover { color: var(--cream); }
+  .mobile-menu { display: none; }
+  .mobile-menu summary { list-style: none; cursor: pointer; padding: .4rem; border-radius: 4px; color: #fff; }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--blue); border-top: 1px solid rgba(255,255,255,.15);
+    padding: .75rem 1.5rem 1rem; display: flex; flex-direction: column; gap: .35rem;
+    font-family: 'Inter Variable', Inter, sans-serif; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .mobile-menu nav a { color: rgba(255,255,255,.9); text-decoration: none; padding: .45rem 0; }
+  @media (max-width: 640px) {
+    .nav-desktop { display: none; }
+    .mobile-menu { display: block; }
+  }
+</style>

@@ -1,0 +1,142 @@
+---
+import { profile } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<section id="top" class="hero">
+  <img
+    class="hero-protein tl protein-float-a"
+    src={`${base}images/hero-top-left.webp`}
+    alt=""
+    aria-hidden="true"
+    width="962"
+    height="895"
+    fetchpriority="high"
+  />
+  <img
+    class="hero-protein br protein-float-b"
+    src={`${base}images/hero-bottom-right.webp`}
+    alt=""
+    aria-hidden="true"
+    width="962"
+    height="895"
+    loading="lazy"
+  />
+
+  <div class="chapter-badge" aria-hidden="true">
+    <span class="badge-rule"></span>
+    <span class="badge-word">portfolio</span>
+    <span class="badge-num">01</span>
+  </div>
+
+  <div class="hero-center">
+    <h1 class="hero-title">Yogesh<br />Singh Negi</h1>
+    <p class="hero-subtitle">{profile.subtitle}</p>
+
+    <div class="hero-pill">
+      <span class="dot" aria-hidden="true"></span>
+      <span>{profile.pill[0]}</span>
+      <span class="pill-sep" aria-hidden="true">•</span>
+      <span>{profile.pill[1]}</span>
+    </div>
+
+    <p class="latest">
+      <span class="pink-tag">latest addition · {profile.latestUpdate.date}</span>
+      <span class="latest-text">{profile.latestUpdate.text}</span>
+    </p>
+  </div>
+
+  <div class="scroll-cue-row">
+    <a href="#overview" class="scroll-cue animate-scroll-cue" aria-label="Scroll to overview">
+      <svg class="w-arrow" viewBox="0 0 28 64" fill="none" aria-hidden="true">
+        <line x1="14" y1="2" x2="14" y2="56" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8.5 50 L14 59 L19.5 50" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span class="cue-label">scroll_ase</span>
+    </a>
+    <p class="hero-caption">
+      Cover art: human oxyhaemoglobin tetramer (PDB 1GZX), rendered in PyMOL for this portfolio —
+      <a href="https://www.rcsb.org/structure/1GZX" target="_blank" rel="noopener">RCSB 1GZX</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: calc(100svh - 3rem);
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+    padding: 2rem 1rem;
+  }
+  .hero-protein {
+    position: absolute; pointer-events: none; user-select: none;
+    opacity: .92; height: auto;
+  }
+  .hero-protein.tl { top: -6rem; left: -9rem; width: 30rem; max-width: 58vw; opacity: .9; }
+  .hero-protein.br { bottom: -7rem; right: -9rem; width: 31rem; max-width: 58vw; opacity: .9; }
+
+  .chapter-badge {
+    position: relative; z-index: 10;
+    max-width: 72rem; width: 100%; margin: 0 auto;
+    display: flex; justify-content: flex-end; align-items: flex-end; gap: .75rem;
+    padding-top: .5rem;
+  }
+  .badge-rule { flex: 1; max-width: 36rem; margin-bottom: .8rem; border-bottom: 2px solid rgba(241, 90, 36, .8); }
+  .badge-word {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1.7rem; font-weight: 500;
+    color: var(--orange); line-height: 1; margin-bottom: .35rem;
+  }
+  .badge-num {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 5.2rem; font-weight: 700;
+    color: var(--orange); line-height: .85; letter-spacing: -.02em;
+  }
+
+  .hero-center { position: relative; z-index: 10; max-width: 56rem; width: 100%; margin: auto; text-align: center; padding: 3rem 0; }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3.4rem, 10vw, 7rem);
+    font-weight: 700; text-transform: uppercase; letter-spacing: -.015em;
+    line-height: .92; color: var(--blue); margin: 0;
+  }
+  .hero-subtitle {
+    margin: 1.25rem 0 0; font-style: italic;
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem); color: rgba(30,30,30,.9);
+  }
+  .hero-pill {
+    margin-top: 1.75rem; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem;
+    padding: .4rem 1rem; border-radius: 999px;
+    border: 1px solid rgba(11,79,138,.25); background: rgba(255,255,255,.6);
+    font-family: 'Inter Variable', Inter, sans-serif; font-size: .85rem; font-weight: 500; color: var(--blue);
+    box-shadow: 0 1px 2px rgba(30,30,30,.06);
+  }
+  .dot { width: .4rem; height: .4rem; border-radius: 999px; background: var(--pink); }
+  .pill-sep { color: rgba(11,79,138,.4); }
+
+  .latest {
+    margin: 1.25rem auto 0; max-width: 34rem;
+    display: flex; flex-direction: column; align-items: center; gap: .35rem;
+    font-size: .92rem; color: rgba(30,30,30,.8);
+  }
+  .latest-text { line-height: 1.45; }
+
+  .scroll-cue-row { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: .6rem; padding-bottom: .5rem; }
+  .scroll-cue { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; }
+  .w-arrow { width: 1.75rem; height: 4rem; }
+  .cue-label {
+    font-family: 'Inter Variable', Inter, sans-serif; font-style: italic; font-weight: 600;
+    font-size: .8rem; color: var(--pink); background: rgba(252,224,236,.7);
+    padding: .15rem .5rem; border-radius: 3px;
+  }
+  .scroll-cue:hover .cue-label { background: var(--pink-soft); }
+  .hero-caption { margin: 0; font-family: 'Inter Variable', Inter, sans-serif; font-size: .68rem; color: rgba(30,30,30,.55); text-align: center; }
+  .hero-caption a { color: rgba(11,79,138,.75); }
+
+  @media (max-width: 640px) {
+    .badge-num { font-size: 3.6rem; }
+    .badge-word { font-size: 1.25rem; }
+    .hero-protein.tl { width: 13rem; opacity: .65; }
+    .hero-protein.br { width: 13rem; opacity: .65; }
+  }
+</style>

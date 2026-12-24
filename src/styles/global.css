@@ -1,0 +1,126 @@
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/inter';
+
+:root {
+  --cream: #fcf6de;
+  --cream-deep: #f5ecc8;
+  --blue: #0b4f8a;
+  --blue-light: #1b6bb0;
+  --orange: #f15a24;
+  --pink: #d94e8a;
+  --pink-deep: #9e245b;
+  --pink-soft: #fce0ec;
+  --charcoal: #1e1e1e;
+  --rule: #c9c09e;
+  --green: #2f9e44;
+  --green-soft: #d7e8a8;
+  --blue-soft: #dceeFB;
+  --focus: #f15a24;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--cream);
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.reveal {
+  transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+html.js .reveal.in { opacity: 1; transform: none; }
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(11, 79, 138, .035) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--charcoal);
+  font-family: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--pink-soft); color: var(--blue); }
+
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.font-display { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+.font-serif { font-family: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif; }
+.font-sans { font-family: 'Inter Variable', Inter, system-ui, sans-serif; }
+
+.pink-tag {
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+  padding: .05rem .4rem;
+  border-radius: 3px;
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  font-size: .85em;
+  font-style: italic;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag {
+  padding: .15rem .5rem;
+  border-radius: 3px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  font-size: .72rem;
+  font-weight: 500;
+}
+.tag.green { background: rgba(215, 232, 168, .75); color: var(--charcoal); }
+
+/* reaction arrows (SVG paths get .shaft / .head classes) */
+.arrow-shaft {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+}
+html.js .reveal:not(.in) .arrow-shaft { stroke-dashoffset: 600; }
+.arrow-shaft { transition: stroke-dashoffset .9s cubic-bezier(.22, 1, .36, 1); }
+.arrow-head, .enzyme-label-group { transition: opacity .45s ease .35s; }
+html.js .reveal:not(.in) .arrow-head,
+html.js .reveal:not(.in) .enzyme-label-group { opacity: 0; }
+
+@keyframes gentlePulse {
+  0%, 100% { transform: translateY(0); opacity: .9; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+.animate-scroll-cue { animation: gentlePulse 2.2s ease-in-out infinite; }
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.2deg); }
+}
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-1.2deg); }
+}
+.protein-float-a { animation: floatSlow 9s ease-in-out infinite; }
+.protein-float-b { animation: floatReverse 11s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  html.js .reveal { opacity: 1; transform: none; }
+  html.js .reveal:not(.in) .arrow-shaft { stroke-dashoffset: 0; }
+  html.js .reveal:not(.in) .arrow-head,
+  html.js .reveal:not(.in) .enzyme-label-group { opacity: 1; }
+}

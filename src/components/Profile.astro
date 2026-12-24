@@ -1,0 +1,135 @@
+---
+import { education, skills, profile } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<section id="overview" class="section reveal" style="scroll-margin-top: 5rem">
+  <div class="figure-box">
+    <div class="figure-head">
+      <h2>
+        Chapter 02 <span class="fig-sub">Profile Overview</span>
+      </h2>
+      <span class="pink-tag">substrate</span>
+    </div>
+
+    <p class="lede">
+      Dual-degree undergraduate bridging <strong>wet-lab biotechnology</strong> with
+      <strong>bioinformatics, metabolic modelling and data science</strong> — currently
+      working on protein engineering &amp; genome-scale metabolic modelling in
+      cyanobacteria, and writing a review on plant &amp; alternative proteins.
+    </p>
+
+    <div class="stats">
+      <div><span class="stat-value">9.99</span><span class="stat-label">B.Sc. Biotechnology CGPA · 1st Rank (FY/SY)</span></div>
+      <div><span class="stat-value">9.58</span><span class="stat-label">B.S. Data Science, IIT Madras</span></div>
+      <div><span class="stat-value">41<span class="stat-small">/45</span></span><span class="stat-label">IB Diploma · 93.8% normalized</span></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3 class="col-title">Education</h3>
+        <ul class="edu-list">
+          {education.map((e) => (
+            <li>
+              <strong>{e.title}</strong>
+              <span class="edu-org">{e.org}</span>
+              <span class="edu-detail">{e.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="col-title">Major &amp; Minor</h3>
+        <p class="minor-text">
+          <strong>Major:</strong> Biotechnology (Somaiya School of Basic &amp; Applied Sciences) —
+          cellular metabolism, enzymology, molecular biology, bioprocess technology, microbiology.
+        </p>
+        <p class="minor-text">
+          <strong>Minor:</strong> Bioinformatics — phylogeny methods, genome annotation,
+          transcriptomics &amp; proteomics. Plus the IIT Madras data-science diploma:
+          linear algebra, ODEs, inferential statistics, Python, DSA, machine learning.
+        </p>
+        <p class="minor-text">
+          <strong>Interests:</strong> bioinformatics · metabolic engineering · systems biology.
+        </p>
+        <a class="cv-btn" href={`${base}${profile.cvPath.slice(1)}`} target="_blank" rel="noopener">Download CV (PDF)</a>
+      </div>
+    </div>
+
+    <div class="skills-grid">
+      {Object.entries(skills).map(([group, items]) => (
+        <div class="skill-group">
+          <h4>{group}</h4>
+          <div class="skill-tags">
+            {items.map((s) => <span class="tag">{s}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="figure-caption">
+      <strong>FIGURE 2–1</strong> Profile of the substrate: one student, two degrees, wet bench and
+      computational workflow in the same pathway.
+    </p>
+  </div>
+</section>
+
+<style>
+  .section { max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+  .figure-box {
+    max-width: 56rem; margin: 0 auto;
+    background: rgba(255,255,255,.65);
+    border: 2px solid rgba(11,79,138,.8); border-top: 6px solid var(--blue);
+    border-radius: 2px; box-shadow: 0 1px 3px rgba(30,30,30,.08);
+    padding: 1.6rem 1.75rem;
+  }
+  .figure-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem;
+    padding-bottom: .5rem; margin-bottom: .9rem; border-bottom: 1px solid rgba(201,192,158,.7);
+  }
+  .figure-head h2 {
+    margin: 0; font-family: 'Inter Variable', Inter, sans-serif;
+    font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue);
+  }
+  .fig-sub { color: var(--charcoal); font-weight: 600; text-transform: none; letter-spacing: normal; margin-left: .4rem; }
+  .lede { font-size: 1.08rem; line-height: 1.65; margin: 0 0 1.4rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.6rem; }
+  .stats > div { border-top: 3px solid var(--orange); padding-top: .5rem; }
+  .stat-value { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--blue); line-height: 1; }
+  .stat-small { font-size: 1.1rem; color: rgba(11,79,138,.6); }
+  .stat-label { display: block; margin-top: .3rem; font-family: 'Inter Variable', Inter, sans-serif; font-size: .72rem; color: rgba(30,30,30,.7); line-height: 1.4; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.6rem; }
+  .col-title {
+    margin: 0 0 .7rem; font-family: 'Inter Variable', Inter, sans-serif;
+    font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange);
+  }
+  .edu-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .9rem; }
+  .edu-list li { display: flex; flex-direction: column; font-size: .92rem; }
+  .edu-org { font-style: italic; color: rgba(30,30,30,.75); }
+  .edu-detail { font-family: 'Inter Variable', Inter, sans-serif; font-size: .78rem; color: rgba(30,30,30,.7); margin-top: .15rem; line-height: 1.45; }
+  .minor-text { font-size: .95rem; line-height: 1.6; margin: 0 0 .7rem; }
+  .cv-btn {
+    display: inline-block; margin-top: .4rem; padding: .5rem 1rem;
+    background: var(--blue); color: #fff; text-decoration: none; border-radius: 2px;
+    font-family: 'Inter Variable', Inter, sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  }
+  .cv-btn:hover { background: var(--blue-light); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem 2rem; }
+  .skill-group h4 {
+    margin: 0 0 .45rem; font-family: 'Inter Variable', Inter, sans-serif;
+    font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+  .figure-caption { margin: 1.5rem 0 0; padding-top: .8rem; border-top: 1px solid rgba(201,192,158,.7); font-size: .85rem; color: rgba(30,30,30,.75); }
+  .figure-caption strong { color: var(--blue); font-family: 'Inter Variable', Inter, sans-serif; font-size: .75rem; letter-spacing: .05em; }
+
+  @media (max-width: 720px) {
+    .cols, .skills-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr 1fr; gap: .6rem; }
+    .stat-value { font-size: 1.5rem; }
+  }
+</style>

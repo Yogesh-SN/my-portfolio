@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Profile from '../components/Profile.astro';
+import ProjectExplorer from '../components/ProjectExplorer.vue';
+import ReactionTimeline from '../components/ReactionTimeline.vue';
+import BenchNotes from '../components/BenchNotes.astro';
+import Footer from '../components/Footer.astro';
+import { projects, reactions } from '../data/site';
+---
+
+<Layout>
+  <Header />
+  <main>
+    <Hero />
+    <Profile />
+    <ProjectExplorer projects={projects} baseUrl={import.meta.env.BASE_URL.replace(/\/?$/, '/')} client:load />
+    <ReactionTimeline reactions={reactions} client:load />
+    <BenchNotes />
+  </main>
+  <Footer />
+</Layout>

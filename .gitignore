@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# build output
+dist/
+.astro/
+
+# logs & misc
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example

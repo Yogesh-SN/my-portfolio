@@ -1,0 +1,90 @@
+---
+import { profile } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<footer id="contact" class="footer reveal" style="scroll-margin-top: 5rem">
+  <div class="footer-inner">
+    <div class="converge" aria-hidden="true">
+      <svg viewBox="0 0 960 110" fill="none" class="converge-desktop">
+        <path class="arrow-shaft" d="M165 6 C235 70, 415 76, 480 88" stroke="#1e1e1e" stroke-width="1.5" stroke-linecap="round"/>
+        <path class="arrow-shaft" d="M795 6 C725 70, 545 76, 480 88" stroke="#1e1e1e" stroke-width="1.5" stroke-linecap="round"/>
+        <path class="arrow-shaft" d="M480 6 L480 100" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round"/>
+        <path class="arrow-head" d="M474 93 L480 103 L486 93" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="enzyme-label-group">
+          <rect x="494" y="46" width="150" height="22" rx="3" fill="#fce0ec"/>
+          <text x="569" y="61" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">collaboration_ligase</text>
+        </g>
+      </svg>
+      <svg viewBox="0 0 256 66" fill="none" class="converge-mobile">
+        <path class="arrow-shaft" d="M128 4 L128 58" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round"/>
+        <path class="arrow-head" d="M122 50 L128 61 L134 50" stroke="#1e1e1e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="enzyme-label-group">
+          <rect x="138" y="22" width="116" height="20" rx="3" fill="#fce0ec"/>
+          <text x="196" y="36" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="10.5" font-style="italic" font-weight="600">collaboration_ligase</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="footer-main">
+      <div>
+        <p class="footer-chapter"><span>chapter</span> 06</p>
+        <h2 class="footer-title">Correspondence</h2>
+        <p class="footer-text">
+          Interested in biotechnology research, computational modelling, or a collaboration?
+          The product of this pathway is a conversation — substrates welcome.
+        </p>
+        <p class="footer-contact-line">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <span aria-hidden="true">·</span>
+          <span>{profile.phoneDisplay}</span>
+        </p>
+      </div>
+      <nav class="footer-links" aria-label="Contact links">
+        <a class="btn-primary" href={`mailto:${profile.email}`}>Email</a>
+        <a class="btn-outline" href={profile.github} target="_blank" rel="noopener">GitHub</a>
+        <a class="btn-outline" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-outline" href={`${base}${profile.cvPath.slice(1)}`} target="_blank" rel="noopener">CV (PDF)</a>
+      </nav>
+    </div>
+
+    <div class="footer-base">
+      <span>© 2026 Yogesh Singh Negi</span>
+      <span class="base-note">Designed in the style of a biochemistry textbook — original text, diagrams and protein renders. Built with Astro + Vue.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 2.5rem; }
+  .footer-inner { border-top: 4px solid var(--blue); border-bottom: 1px solid var(--rule); padding-top: 1rem; }
+
+  .converge { display: flex; justify-content: center; margin-bottom: 1rem; }
+  .converge-desktop { width: 100%; max-width: 60rem; height: auto; overflow: visible; }
+  .converge-mobile { display: none; width: 16rem; height: auto; }
+
+  .footer-main { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
+  .footer-chapter { margin: 0; font-family: 'Barlow Condensed', sans-serif; color: var(--orange); font-size: 1.05rem; }
+  .footer-chapter span { margin-right: .3rem; }
+  .footer-title { margin: .1rem 0 .5rem; font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 700; text-transform: uppercase; color: var(--blue); }
+  .footer-text { margin: 0; max-width: 26rem; font-size: .95rem; line-height: 1.6; color: rgba(30,30,30,.85); }
+  .footer-contact-line { margin: .7rem 0 0; font-family: 'Inter Variable', Inter, sans-serif; font-size: .85rem; color: rgba(30,30,30,.75); }
+
+  .footer-links { display: flex; flex-wrap: wrap; gap: .6rem; font-family: 'Inter Variable', Inter, sans-serif; font-size: .75rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+  .btn-primary { background: var(--blue); color: #fff; text-decoration: none; padding: .55rem 1rem; border-radius: 2px; }
+  .btn-primary:hover { background: var(--blue-light); }
+  .btn-outline { border: 1px solid var(--blue); color: var(--blue); text-decoration: none; padding: .55rem 1rem; border-radius: 2px; }
+  .btn-outline:hover { background: rgba(11,79,138,.08); }
+
+  .footer-base {
+    margin-top: 1.6rem; padding-top: .9rem; border-top: 1px solid rgba(201,192,158,.6);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem;
+    font-family: 'Inter Variable', Inter, sans-serif; font-size: .7rem; color: rgba(30,30,30,.6);
+  }
+  .base-note { font-style: italic; }
+
+  @media (max-width: 820px) {
+    .converge-desktop { display: none; }
+    .converge-mobile { display: block; }
+  }
+</style>
