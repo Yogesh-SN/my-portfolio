@@ -4,13 +4,21 @@ import type { Reaction } from '../data/site';
 
 const props = defineProps<{ reactions: Reaction[] }>();
 
-const filters = ['All', 'Research', 'Projects', 'Awards & Leadership'] as const;
-type Filter = (typeof filters)[number];
-const active = ref<Filter>('All');
+const filters = [
+  { label: 'Internships', kind: 'Research' },
+  { label: 'Projects', kind: 'Project' },
+  { label: 'Awards & Leadership', kind: 'Awards & Leadership' },
+] as const;
+type FilterKind = (typeof filters)[number]['kind'];
+const active = ref<FilterKind>('Project');
 
-const visible = computed(() =>
-  active.value === 'All' ? props.reactions : props.reactions.filter((r) => r.kind === active.value),
-);
+const kindLabels: Record<Reaction['kind'], string> = {
+  Research: 'Internships',
+  Project: 'Projects',
+  'Awards & Leadership': 'Awards & Leadership',
+};
+
+const visible = computed(() => props.reactions.filter((r) => r.kind === active.value));
 
 function openProject(id?: string) {
   if (!id) return;
@@ -22,6 +30,11 @@ const selected = ref<Reaction | null>(null);
 const lastTrigger = ref<HTMLElement | null>(null);
 const drawerRef = ref<HTMLElement | null>(null);
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+function imgSrc(path?: string) {
+  if (!path) return undefined;
+  return `${baseUrl}${path.replace(/^\//, '')}`;
+}
 
 function openAbstract(r: Reaction, trigger?: HTMLElement | null) {
   if (trigger) lastTrigger.value = trigger;
@@ -60,14 +73,14 @@ onBeforeUnmount(() => {
     <div class="filters" role="group" aria-label="Filter reactions">
       <button
         v-for="f in filters"
-        :key="f"
+        :key="f.kind"
         type="button"
         class="filter-btn"
-        :class="{ active: active === f }"
-        :aria-pressed="active === f"
-        @click="active = f"
+        :class="{ active: active === f.kind }"
+        :aria-pressed="active === f.kind"
+        @click="active = f.kind"
       >
-        {{ f }}
+        {{ f.label }}
       </button>
     </div>
 
@@ -75,7 +88,7 @@ onBeforeUnmount(() => {
       <li v-for="r in visible" :key="r.title + r.date" class="entry">
         <div class="entry-meta">
           <span class="entry-date">{{ r.date }}</span>
-          <span class="entry-kind">{{ r.kind }}</span>
+          <span class="entry-kind">{{ kindLabels[r.kind] }}</span>
         </div>
         <div class="entry-body">
           <h3 class="entry-title">{{ r.title }}</h3>
@@ -105,9 +118,11 @@ onBeforeUnmount(() => {
     <div v-if="selected" class="overlay" role="presentation" @click.self="closeAbstract">
       <div ref="drawerRef" class="drawer" role="dialog" aria-modal="true" aria-labelledby="reaction-drawer-title">
         <button type="button" class="close-btn" data-autofocus @click="closeAbstract" aria-label="Close mechanism">✕</button>
-        <p class="drawer-fig">{{ selected.date }} · {{ selected.kind }}</p>
+        <p class="drawer-fig">{{ selected.date }} · {{ kindLabels[selected.kind] }}</p>
         <h3 id="reaction-drawer-title" class="drawer-title">{{ selected.title }}</h3>
         <p class="drawer-org">{{ selected.org }}</p>
+        <img v-if="selected.image" :src="imgSrc(selected.image)" :alt="selected.imageCaption || selected.title" class="drawer-img" />
+        <p v-if="selected.imageCaption" class="drawer-caption">{{ selected.imageCaption }}</p>
         <div class="rx-box">
           <span class="pink-tag">{{ selected.enzyme }}</span>
         </div>
@@ -133,6 +148,8 @@ onBeforeUnmount(() => {
 .drawer-fig { margin: 0; font-family: 'Inter Variable', Inter, sans-serif; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); font-weight: 700; }
 .drawer-title { margin: .4rem 3rem .6rem 0; font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 700; text-transform: uppercase; line-height: 1.05; color: var(--blue); }
 .drawer-org { margin: 0 0 1rem; font-style: italic; font-size: .92rem; color: rgba(30,30,30,.75); }
+.drawer-img { display: block; width: auto; max-width: 100%; max-height: 24rem; height: auto; margin: .2rem auto 0; border-radius: 2px; }
+.drawer-caption { font-size: .8rem; color: rgba(30,30,30,.7); text-align: center; margin: .45rem auto 1.2rem; max-width: 32rem; line-height: 1.45; }
 .rx-box { background: rgba(255,255,255,.7); border: 1px solid var(--rule); padding: .8rem 1rem; margin-bottom: 1.2rem; }
 .drawer-h { margin: 1.2rem 0 .6rem; font-family: 'Inter Variable', Inter, sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
 .mechanism-list { margin: 0; padding-left: 1.3rem; }

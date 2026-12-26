@@ -7,8 +7,20 @@ const props = defineProps<{ coursework: CourseWork[]; baseUrl: string }>();
 const selectedId = ref<string | null>(null);
 const lastTrigger = ref<HTMLElement | null>(null);
 const drawerRef = ref<HTMLElement | null>(null);
+const showAll = ref(false);
+
+const visibleCount = 2;
+const visibleCoursework = computed(() =>
+  showAll.value ? props.coursework : props.coursework.slice(0, visibleCount),
+);
+const extraCount = computed(() => Math.max(0, props.coursework.length - visibleCount));
 
 const selected = computed(() => props.coursework.find((c) => c.id === selectedId.value) ?? null);
+
+function imgSrc(path?: string) {
+  if (!path) return undefined;
+  return props.baseUrl + path.replace(/^\//, '');
+}
 
 function openCourse(id: string, trigger?: HTMLElement | null) {
   if (trigger) lastTrigger.value = trigger;
@@ -44,8 +56,8 @@ onBeforeUnmount(() => {
       </p>
     </div>
 
-    <div class="cards">
-      <article v-for="c in coursework" :key="c.id" class="card">
+    <div id="coursework-cards" class="cards">
+      <article v-for="c in visibleCoursework" :key="c.id" class="card">
         <div class="card-top">
           <div>
             <span class="card-fig">{{ c.figure }}</span>
@@ -67,12 +79,27 @@ onBeforeUnmount(() => {
       </article>
     </div>
 
+    <div v-if="extraCount > 0" class="more-row">
+      <button
+        type="button"
+        class="more-toggle"
+        :aria-expanded="showAll"
+        aria-controls="coursework-cards"
+        @click="showAll = !showAll"
+      >
+        <span>{{ showAll ? 'Collapse coursework' : `Show ${extraCount} more coursework` }}</span>
+        <span class="more-chevron" :class="{ open: showAll }" aria-hidden="true">▾</span>
+      </button>
+    </div>
+
     <div v-if="selected" class="overlay" role="presentation" @click.self="closeCourse">
       <div ref="drawerRef" class="drawer" role="dialog" aria-modal="true" :aria-labelledby="`drawer-title-${selected.id}`">
         <button type="button" class="close-btn" data-autofocus @click="closeCourse" aria-label="Close mechanism sheet">✕</button>
         <p class="drawer-fig">{{ selected.figure }} · {{ selected.category }}</p>
         <h3 :id="`drawer-title-${selected.id}`" class="drawer-title">{{ selected.title }}</h3>
         <p class="drawer-status"><span class="pink-tag">{{ selected.status }}</span></p>
+        <img v-if="selected.image" :src="imgSrc(selected.image)" :alt="selected.imageCaption || selected.title" class="drawer-img" />
+        <p v-if="selected.imageCaption" class="drawer-caption">{{ selected.imageCaption }}</p>
         <div class="rx-box">
           <p><span class="rx-label">Input</span> {{ selected.input }}</p>
           <p><span class="pink-tag">{{ selected.enzyme }}</span></p>
@@ -104,7 +131,12 @@ onBeforeUnmount(() => {
 .chapter-num { font-family: 'Barlow Condensed', sans-serif; font-size: 3.4rem; font-weight: 700; color: var(--orange); line-height: 1; vertical-align: -0.35rem; }
 .section-title { margin: .2rem 0 .5rem; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; text-transform: uppercase; color: var(--blue); }
 .section-sub { max-width: 40rem; margin: 0 auto; font-size: 1rem; line-height: 1.6; color: rgba(30,30,30,.82); }
-.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; align-items: start; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; align-items: start; }
+.more-row { display: flex; justify-content: center; margin-top: 1.7rem; }
+.more-toggle { appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: .55rem; background: rgba(255,255,255,.78); color: var(--blue); border: 2px solid var(--blue); border-radius: 2px; padding: .62rem 1.25rem; font-family: 'Inter Variable', Inter, sans-serif; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.more-toggle:hover { background: var(--blue); color: #fff; }
+.more-chevron { display: inline-block; transition: transform .2s ease; }
+.more-chevron.open { transform: rotate(180deg); }
 .card { background: rgba(255,255,255,.78); border: 1px solid var(--rule); border-top: 5px solid var(--pink); border-radius: 2px; box-shadow: 0 1px 3px rgba(30,30,30,.08); padding: 1.25rem 1.35rem; }
 .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; margin-bottom: .6rem; }
 .card-fig { font-family: 'Barlow Condensed', sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
@@ -114,15 +146,20 @@ onBeforeUnmount(() => {
 .rx-label { font-family: 'Inter Variable', Inter, sans-serif; font-style: italic; font-weight: 600; font-size: .72rem; color: var(--blue); margin-right: .35rem; }
 .reaction-line { font-size: .9rem; line-height: 1.5; margin: 0 0 .4rem; }
 .enzyme-line { margin: .55rem 0 .55rem 1.2rem; }
+.enzyme-line .pink-tag, .card-top .pink-tag { display: inline-block; white-space: normal; line-height: 1.4; overflow-wrap: anywhere; }
+.card-top .pink-tag { flex-shrink: 0; text-align: right; }
 .card-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .8rem 0 1rem; }
 .open-btn { appearance: none; cursor: pointer; background: var(--blue); color: #fff; border: 0; border-radius: 2px; padding: .55rem 1rem; font-family: 'Inter Variable', Inter, sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
 .open-btn:hover { background: var(--blue-light); }
 .overlay { position: fixed; inset: 0; z-index: 80; background: rgba(30,30,30,.55); display: flex; justify-content: flex-end; }
 .drawer { position: relative; width: min(42rem, 100%); height: 100%; overflow-y: auto; background: var(--cream); border-left: 6px solid var(--pink); padding: 2rem 2rem 3rem; box-shadow: -8px 0 24px rgba(30,30,30,.25); }
 .close-btn { position: absolute; top: 1rem; right: 1rem; width: 2.4rem; height: 2.4rem; border-radius: 999px; border: 1px solid var(--rule); background: #fff; cursor: pointer; font-size: 1rem; color: var(--blue); }
-.drawer-fig { margin: 0; font-family: 'Inter Variable', Inter, sans-serif; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); font-weight: 700; }
+.drawer-fig { margin: 0 3rem 0 0; font-family: 'Inter Variable', Inter, sans-serif; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); font-weight: 700; }
 .drawer-title { margin: .4rem 3rem .6rem 0; font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 700; text-transform: uppercase; line-height: 1.02; color: var(--blue); }
 .drawer-status { margin: 0 0 1.1rem; }
+.drawer-status .pink-tag { display: inline-block; white-space: normal; line-height: 1.5; }
+.drawer-img { display: block; width: auto; max-width: 100%; max-height: 24rem; height: auto; margin: .2rem auto 0; border-radius: 2px; }
+.drawer-caption { font-size: .8rem; color: rgba(30,30,30,.7); text-align: center; margin: .45rem auto 1.2rem; max-width: 32rem; line-height: 1.45; }
 .rx-box { background: rgba(255,255,255,.7); border: 1px solid var(--rule); padding: 1rem 1.1rem; margin-bottom: 1.2rem; }
 .rx-box p { margin: 0 0 .5rem; font-size: .95rem; line-height: 1.55; }
 .rx-box p:last-child { margin-bottom: 0; }
@@ -132,7 +169,7 @@ onBeforeUnmount(() => {
 .drawer-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: 1.2rem 0; }
 .drawer-links a { font-family: 'Inter Variable', Inter, sans-serif; font-weight: 600; font-size: .9rem; }
 @media (max-width: 820px) {
-  .cards { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
   .drawer { width: 100%; border-left: 0; border-top: 6px solid var(--pink); }
 }
 </style>

@@ -30,6 +30,8 @@ All content lives in [`src/data/site.ts`](src/data/site.ts):
 - `reactions` — the “Catalyzed Reactions” timeline (internships, projects,
   awards & leadership). Each entry has a `kind` used by the filters.
 - `benchNotes` — latest additions / papers-being-read style entries.
+- `coursework` — Course Work cards; the first two entries stay visible and any
+  further entries sit behind the section’s expand/collapse button.
 - `education`, `skills` — profile chapter data.
 
 To add a project: append an object to `projects` (copy the Jatamansi entry for
@@ -42,6 +44,22 @@ Protein artwork is rendered from RCSB PDB coordinates with PyMOL
 ([`scripts/render-proteins.pml`](scripts/render-proteins.pml)) — no textbook
 scans or publisher artwork are used. Renders were cropped/optimised to WebP in
 `public/images/`.
+
+Mechanism-sheet images live in `public/images/sheets/` (WebP, 1400 px longest
+edge). Three kinds are used, and every mechanism-sheet caption states which:
+
+- **Presentation and report exports** — cropped from this portfolio's own
+  project/coursework presentations (Canva/Google Slides) and assignment PDFs;
+  source links (including Google Docs) are listed in each entry.
+- **Original representative illustrations** — diagrams drawn for this site
+  (sources in [`scripts/illustrations/`](scripts/illustrations/)) for projects
+  that have no visual output yet; captions explicitly mark them as
+  representative, not project output.
+- **Existing PyMOL renders** — e.g. `vit1-6iu3.webp`.
+
+Each entry in `projects`, `coursework` and abstract `reactions` can carry
+`image` (path under `public/images/`) and `imageCaption`; the drawer renders
+both above the reaction box.
 
 ## Deploy to GitHub Pages
 

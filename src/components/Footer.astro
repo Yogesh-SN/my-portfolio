@@ -6,22 +6,32 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <footer id="contact" class="footer reveal" style="scroll-margin-top: 5rem">
   <div class="footer-inner">
     <div class="converge" aria-hidden="true">
-      <svg viewBox="0 0 960 110" fill="none" class="converge-desktop">
-        <path class="arrow-shaft" d="M165 6 C235 70, 415 76, 480 88" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
-        <path class="arrow-shaft" d="M795 6 C725 70, 545 76, 480 88" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
-        <path class="arrow-shaft" d="M480 6 L480 100" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
-        <path class="arrow-head" d="M473 92 L480 104 L487 92" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg viewBox="0 0 960 120" fill="none" class="converge-desktop">
+        <defs>
+          <marker id="ft-converge-desktop" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+            <path class="arrow-head" d="M1 1.5 L11 6 L1 10.5 Z" fill="#1e1e1e"/>
+          </marker>
+        </defs>
+        <path class="arrow-shaft" d="M132 12 C244 50, 366 60, 464 60" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ft-converge-desktop)"/>
+        <path class="arrow-shaft" d="M828 12 C716 50, 594 60, 496 60" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ft-converge-desktop)"/>
+        <path class="arrow-shaft" d="M480 60 L480 108" stroke="#1e1e1e" stroke-width="2.8" stroke-linecap="round" marker-end="url(#ft-converge-desktop)"/>
         <g class="enzyme-label-group">
-          <rect x="494" y="46" width="150" height="22" rx="3" fill="#fce0ec"/>
-          <text x="569" y="61" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">collaboration_ligase</text>
+          <rect x="506" y="70" width="155" height="24" rx="4" fill="#fce0ec"/>
+          <text x="583.5" y="86" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">collaboration_ligase</text>
         </g>
       </svg>
-      <svg viewBox="0 0 256 66" fill="none" class="converge-mobile">
-        <path class="arrow-shaft" d="M128 4 L128 58" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
-        <path class="arrow-head" d="M121 49 L128 62 L135 49" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg viewBox="0 0 240 118" fill="none" class="converge-mobile">
+        <defs>
+          <marker id="ft-converge-mobile" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+            <path class="arrow-head" d="M1 1.5 L11 6 L1 10.5 Z" fill="#1e1e1e"/>
+          </marker>
+        </defs>
+        <path class="arrow-shaft" d="M26 8 C68 28, 96 38, 112 42" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ft-converge-mobile)"/>
+        <path class="arrow-shaft" d="M214 8 C172 28, 144 38, 128 42" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ft-converge-mobile)"/>
+        <path class="arrow-shaft" d="M120 42 L120 78" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ft-converge-mobile)"/>
         <g class="enzyme-label-group">
-          <rect x="138" y="22" width="116" height="20" rx="3" fill="#fce0ec"/>
-          <text x="196" y="36" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="10.5" font-style="italic" font-weight="600">collaboration_ligase</text>
+          <rect x="44" y="88" width="152" height="24" rx="4" fill="#fce0ec"/>
+          <text x="120" y="104" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11" font-style="italic" font-weight="600">collaboration_ligase</text>
         </g>
       </svg>
     </div>
@@ -53,7 +63,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <span>
         Hero cover art — human oxyhaemoglobin tetramer (PDB <a href="https://www.rcsb.org/structure/1GZX" target="_blank" rel="noopener">1GZX</a>),
         rendered in PyMOL for this portfolio. EgVIT1 render (PDB <a href="https://www.rcsb.org/structure/6IU3" target="_blank" rel="noopener">6IU3</a>) likewise
-        rendered in PyMOL from RCSB coordinates. Project write-ups link to their source documents (Google Docs/Slides, Canva, Colab, GitHub, PDB).
+        rendered in PyMOL from RCSB coordinates. Mechanism-sheet figures are cropped from the corresponding project/coursework
+        presentations or are original representative illustrations; each caption identifies its source. Project write-ups link to
+        their source documents (Google Docs/Slides, Canva, Colab, GitHub, PDB).
       </span>
     </div>
 

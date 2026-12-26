@@ -90,32 +90,42 @@ const stageBadge: Record<string, string> = {
 
     <!-- Diverging pathway (desktop) -->
     <div class="pathway-diagram" aria-hidden="true">
-      <svg viewBox="0 0 960 170" fill="none" class="diagram-desktop">
-        <path class="arrow-shaft" d="M480 30 L480 80" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"/>
-        <path class="arrow-shaft" d="M478 78 C380 94, 260 108, 182 148" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"/>
-        <path class="arrow-head" d="M168 140 L176 154 L189 146" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="arrow-shaft" d="M482 78 C580 94, 700 108, 778 148" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"/>
-        <path class="arrow-head" d="M771 146 L784 154 L792 140" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg viewBox="0 0 960 184" fill="none" class="diagram-desktop">
+        <defs>
+          <marker id="pe-arrow-desktop" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+            <path class="arrow-head" d="M1 1.5 L11 6 L1 10.5 Z" fill="#1e1e1e"/>
+          </marker>
+        </defs>
+        <text x="480" y="18" text-anchor="middle" fill="#0b4f8a" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="2">PROFILE</text>
+        <path class="arrow-shaft" d="M480 27 L480 54" stroke="#1e1e1e" stroke-width="3.4" stroke-linecap="round"/>
+        <circle cx="480" cy="58" r="4" fill="#1e1e1e"/>
+        <path class="arrow-shaft" d="M478 60 C418 84, 312 108, 173 140" stroke="#1e1e1e" stroke-width="3.4" stroke-linecap="round" marker-end="url(#pe-arrow-desktop)"/>
+        <path class="arrow-shaft" d="M480 64 L480 140" stroke="#1e1e1e" stroke-width="3.4" stroke-linecap="round" marker-end="url(#pe-arrow-desktop)"/>
+        <path class="arrow-shaft" d="M482 60 C542 84, 648 108, 787 140" stroke="#1e1e1e" stroke-width="3.4" stroke-linecap="round" marker-end="url(#pe-arrow-desktop)"/>
         <g class="enzyme-label-group">
-          <rect x="138" y="62" width="196" height="22" rx="3" fill="#fce0ec"/>
-          <text x="236" y="77" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">structural_genomics_kinase</text>
+          <rect x="54" y="144" width="238" height="26" rx="4" fill="#fce0ec"/>
+          <text x="173" y="161" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">structural_modeling_kinase</text>
         </g>
         <g class="enzyme-label-group">
-          <rect x="486" y="118" width="196" height="22" rx="3" fill="#fce0ec"/>
-          <text x="584" y="133" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">metabolic_flux_transferase</text>
+          <rect x="360" y="144" width="240" height="26" rx="4" fill="#fce0ec"/>
+          <text x="480" y="161" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">metabolic_flux_transferase</text>
         </g>
         <g class="enzyme-label-group">
-          <rect x="628" y="44" width="184" height="22" rx="3" fill="#fce0ec"/>
-          <text x="720" y="59" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">network_pharmacology_polymerase</text>
+          <rect x="654" y="144" width="266" height="26" rx="4" fill="#fce0ec"/>
+          <text x="787" y="161" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="11.5" font-style="italic" font-weight="600">admet_prioritization_transferase</text>
         </g>
-        <text x="480" y="20" text-anchor="middle" fill="#0b4f8a" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="2">PROFILE</text>
       </svg>
-      <svg viewBox="0 0 240 70" fill="none" class="diagram-mobile">
-        <path class="arrow-shaft" d="M120 4 L120 62" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round"/>
-        <path class="arrow-head" d="M113 53 L120 65 L127 53" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg viewBox="0 0 240 80" fill="none" class="diagram-mobile">
+        <defs>
+          <marker id="pe-arrow-mobile" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+            <path class="arrow-head" d="M1 1.5 L11 6 L1 10.5 Z" fill="#1e1e1e"/>
+          </marker>
+        </defs>
+        <text x="120" y="10" text-anchor="middle" fill="#0b4f8a" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="2">PROFILE</text>
+        <path class="arrow-shaft" d="M120 18 L120 48" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round" marker-end="url(#pe-arrow-mobile)"/>
         <g class="enzyme-label-group">
-          <rect x="132" y="24" width="104" height="20" rx="3" fill="#fce0ec"/>
-          <text x="184" y="38" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="10.5" font-style="italic" font-weight="600">branch_pathway</text>
+          <rect x="54" y="54" width="132" height="22" rx="4" fill="#fce0ec"/>
+          <text x="120" y="69" text-anchor="middle" fill="#d94e8a" font-family="Inter, sans-serif" font-size="10.5" font-style="italic" font-weight="600">branch_pathway</text>
         </g>
       </svg>
     </div>
@@ -214,7 +224,9 @@ const stageBadge: Record<string, string> = {
             </li>
           </ol>
           <p v-if="selected.id === 'jatamansi-interactomics'" class="caveat">
-            Stages 6–8 are planned: no target-prediction, network or docking results exist yet.
+            Stage 5 is in progress: GEO screening is complete (650 Series → 36 RNA-seq studies),
+            but per-study DESeq2 and cross-study/network analysis have not been run yet.
+            Stages 6–8 are planned: no target-prediction, network or docking results exist.
             ADMET outputs are model predictions, not measurements, and are not evidence of efficacy.
           </p>
           <p v-else class="caveat">
@@ -296,10 +308,11 @@ const stageBadge: Record<string, string> = {
   font-size: 1rem; color: var(--blue);
 }
 .drawer-fig { margin: 0; font-family: 'Inter Variable', Inter, sans-serif; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); font-weight: 700; }
-.drawer-title { margin: .4rem 3rem .6rem 0; font-family: 'Barlow Condensed', sans-serif; font-size: 2.4rem; font-weight: 700; text-transform: uppercase; line-height: 1.02; color: var(--blue); }
+.drawer-title { margin: .4rem 3rem .6rem 0; font-family: 'Barlow Condensed', sans-serif; font-size: 2.4rem; font-weight: 700; text-transform: uppercase; line-height: 1.02; color: var(--blue); text-wrap: balance; overflow-wrap: break-word; }
 .drawer-status { margin: 0 0 1.1rem; }
-.drawer-img { width: 100%; max-width: 26rem; display: block; margin: 0 auto; height: auto; }
-.drawer-caption { font-size: .8rem; color: rgba(30,30,30,.7); text-align: center; margin: .4rem 0 1.2rem; }
+.drawer-status .pink-tag { display: inline-block; white-space: normal; line-height: 1.5; }
+.drawer-img { display: block; width: auto; max-width: 100%; max-height: 24rem; height: auto; margin: .2rem auto 0; border-radius: 2px; }
+.drawer-caption { font-size: .8rem; color: rgba(30,30,30,.7); text-align: center; margin: .45rem auto 1.2rem; max-width: 32rem; line-height: 1.45; }
 .rx-box { background: rgba(255,255,255,.7); border: 1px solid var(--rule); padding: 1rem 1.1rem; margin-bottom: 1.2rem; }
 .rx-box p { margin: 0 0 .5rem; font-size: .95rem; line-height: 1.55; }
 .rx-box p:last-child { margin-bottom: 0; }

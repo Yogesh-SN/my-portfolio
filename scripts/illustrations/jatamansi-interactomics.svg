@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Representative illustration: Nardostachys jatamansi plant with compound structure and network">
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.7" fill="#0b4f8a" opacity=".10"/>
+    </pattern>
+    <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3d6c4d"/>
+      <stop offset="1" stop-color="#6f9e69"/>
+    </linearGradient>
+    <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4b7d58"/>
+      <stop offset="1" stop-color="#8bb47d"/>
+    </linearGradient>
+    <linearGradient id="rootG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b07a45"/>
+      <stop offset="1" stop-color="#6e4526"/>
+    </linearGradient>
+
+    <g id="leaf">
+      <path d="M0 0 C34 -38 112 -48 168 0 C112 48 34 38 0 0 Z"/>
+      <path d="M8 0 C58 -8 110 -6 160 0" fill="none" stroke="#eef4e3" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+    </g>
+
+    <g id="flower">
+      <ellipse cx="0" cy="-17" rx="8" ry="19"/>
+      <ellipse cx="0" cy="-17" rx="8" ry="19" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-17" rx="8" ry="19" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-17" rx="8" ry="19" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-17" rx="8" ry="19" transform="rotate(288)"/>
+      <circle r="6" fill="#f2a33a"/>
+    </g>
+
+    <polygon id="hex" points="0,-80 69.3,-40 69.3,40 0,80 -69.3,40 -69.3,-40"/>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#fcf6de"/>
+  <rect width="1600" height="1000" fill="url(#dots)"/>
+  <circle cx="400" cy="500" r="320" fill="#e6f0e4" opacity=".62"/>
+  <circle cx="1165" cy="520" r="315" fill="#e2edf8" opacity=".62"/>
+
+  <!-- ground shadow -->
+  <ellipse cx="390" cy="884" rx="235" ry="26" fill="#d9cca6" opacity=".55"/>
+
+  <!-- roots and rhizome -->
+  <g fill="none" stroke="#8a5a33" stroke-linecap="round">
+    <path d="M352 830 C330 872 300 890 270 914" stroke-width="7"/>
+    <path d="M372 838 C362 880 366 905 352 932" stroke-width="5"/>
+    <path d="M405 840 C420 878 448 896 468 918" stroke-width="6"/>
+    <path d="M428 832 C470 868 488 878 520 892" stroke-width="4"/>
+    <path d="M382 842 C386 880 398 900 396 926" stroke-width="4"/>
+  </g>
+  <path d="M318 800 C346 764 438 768 482 806 C468 848 366 860 326 834 Z" fill="url(#rootG)" stroke="#5d3a1f" stroke-width="5"/>
+  <path d="M346 812 C380 796 432 798 460 814 M350 826 C384 814 428 816 454 828" fill="none" stroke="#5d3a1f" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+
+  <!-- stems -->
+  <g fill="none" stroke="#4f7a55" stroke-linecap="round">
+    <path d="M380 806 C355 690 318 552 282 420 C264 352 246 288 228 238" stroke-width="9"/>
+    <path d="M390 808 C384 650 380 490 378 350 C377 290 374 244 368 196" stroke-width="10"/>
+    <path d="M398 806 C428 664 468 524 510 396 C536 322 562 268 588 226" stroke-width="9"/>
+    <path d="M406 812 C472 704 560 604 650 506 C700 450 742 414 782 384" stroke-width="8"/>
+    <path d="M376 810 C302 722 224 642 154 562" stroke-width="7"/>
+    <path d="M386 808 C340 728 272 658 208 600" stroke-width="6"/>
+  </g>
+
+  <!-- leaves -->
+  <g>
+    <use href="#leaf" fill="url(#leafB)" transform="translate(338,676) rotate(-158) scale(.82)"/>
+    <use href="#leaf" fill="url(#leafA)" transform="translate(368,612) rotate(-22) scale(.86)"/>
+    <use href="#leaf" fill="url(#leafB)" transform="translate(318,552) rotate(-160) scale(.85)"/>
+    <use href="#leaf" fill="url(#leafA)" transform="translate(350,500) rotate(-24) scale(.78)"/>
+    <use href="#leaf" fill="url(#leafB)" transform="translate(292,432) rotate(-150) scale(.74)"/>
+    <use href="#leaf" fill="url(#leafA)" transform="translate(340,566) rotate(-30) scale(.7)"/>
+
+    <use href="#leaf" fill="url(#leafA)" transform="translate(424,684) rotate(-28) scale(.88)"/>
+    <use href="#leaf" fill="url(#leafB)" transform="translate(468,598) rotate(-150) scale(.84)"/>
+    <use href="#leaf" fill="url(#leafA)" transform="translate(506,530) rotate(-30) scale(.82)"/>
+    <use href="#leaf" fill="url(#leafB)" transform="translate(548,452) rotate(-148) scale(.76)"/>
+    <use href="#leaf" fill="url(#leafA)" transform="translate(592,360) rotate(-28) scale(.66)"/>
+
+    <use href="#leaf" fill="url(#leafB)" transform="translate(520,708) rotate(22) scale(.82)"/>
+    <use href="#leaf" fill="url(#leafA)" transform="translate(590,628) rotate(-24) scale(.74)"/>
+    <use href="#leaf" fill="url(#leafB)" transform="translate(652,552) rotate(24) scale(.72)"/>
+    <use href="#leaf" fill="url(#leafA)" transform="translate(710,484) rotate(-24) scale(.62)"/>
+
+    <use href="#leaf" fill="url(#leafB)" transform="translate(292,716) rotate(162) scale(.72)"/>
+    <use href="#leaf" fill="url(#leafA)" transform="translate(228,660) rotate(198) scale(.66)"/>
+    <use href="#leaf" fill="url(#leafB)" transform="translate(184,596) rotate(166) scale(.62)"/>
+    <use href="#leaf" fill="url(#leafA)" transform="translate(258,626) rotate(185) scale(.58)"/>
+  </g>
+
+  <!-- flower clusters -->
+  <g>
+    <!-- left cluster -->
+    <use href="#flower" fill="#a882d6" transform="translate(228,226) scale(1.05)"/>
+    <use href="#flower" fill="#c98cc3" transform="translate(192,262) scale(.95)"/>
+    <use href="#flower" fill="#b685cf" transform="translate(252,266) scale(1.0)"/>
+    <use href="#flower" fill="#d494be" transform="translate(214,302) scale(.9)"/>
+    <use href="#flower" fill="#9d7fd2" transform="translate(276,304) scale(.84)"/>
+    <use href="#flower" fill="#c58fc7" transform="translate(176,318) scale(.8)"/>
+    <use href="#flower" fill="#b685cf" transform="translate(236,336) scale(.76)"/>
+    <!-- centre cluster -->
+    <use href="#flower" fill="#c98cc3" transform="translate(368,188) scale(1.12)"/>
+    <use href="#flower" fill="#b685cf" transform="translate(334,226) scale(1.0)"/>
+    <use href="#flower" fill="#d494be" transform="translate(398,232) scale(1.02)"/>
+    <use href="#flower" fill="#9d7fd2" transform="translate(356,274) scale(.94)"/>
+    <use href="#flower" fill="#c98cc3" transform="translate(422,276) scale(.88)"/>
+    <use href="#flower" fill="#b685cf" transform="translate(316,288) scale(.8)"/>
+    <use href="#flower" fill="#d494be" transform="translate(386,316) scale(.82)"/>
+    <use href="#flower" fill="#a882d6" transform="translate(344,326) scale(.72)"/>
+    <!-- right cluster -->
+    <use href="#flower" fill="#b685cf" transform="translate(590,226) scale(1.02)"/>
+    <use href="#flower" fill="#d494be" transform="translate(556,260) scale(.92)"/>
+    <use href="#flower" fill="#9d7fd2" transform="translate(620,268) scale(.95)"/>
+    <use href="#flower" fill="#c98cc3" transform="translate(586,304) scale(.88)"/>
+    <use href="#flower" fill="#b685cf" transform="translate(648,310) scale(.78)"/>
+    <use href="#flower" fill="#d494be" transform="translate(552,322) scale(.74)"/>
+  </g>
+
+  <!-- plant -> compound arrow -->
+  <g fill="none" stroke="#1e1e1e" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M742 470 C800 424 858 414 908 436" stroke-width="6"/>
+    <path d="M884 412 L912 437 L878 448" stroke-width="6"/>
+  </g>
+
+  <!-- stylised flavonoid-like structure -->
+  <g fill="none" stroke="#0b4f8a" stroke-width="7" stroke-linejoin="round">
+    <use href="#hex" transform="translate(1012,340)" fill="rgba(255,255,255,.5)"/>
+    <use href="#hex" transform="translate(1150.6,340)" fill="rgba(255,255,255,.5)"/>
+    <use href="#hex" transform="translate(1372,232)" fill="rgba(255,255,255,.5)"/>
+    <circle cx="1012" cy="340" r="44" stroke-width="4" opacity=".35"/>
+    <circle cx="1150.6" cy="340" r="44" stroke-width="4" opacity=".35"/>
+    <circle cx="1372" cy="232" r="44" stroke-width="4" opacity=".35"/>
+    <!-- pendant bond -->
+    <path d="M1220 300 L1305 268"/>
+    <!-- substituent bonds -->
+    <path d="M942.7 300 L900 268"/>
+    <path d="M942.7 380 L900 412"/>
+    <path d="M1303 192 L1280 156"/>
+    <path d="M1441 192 L1484 168"/>
+    <path d="M1400 300 L1424 338"/>
+  </g>
+  <!-- substituent atoms -->
+  <g>
+    <circle cx="900" cy="268" r="17" fill="#fce0ec" stroke="#d94e8a" stroke-width="5"/>
+    <circle cx="900" cy="412" r="17" fill="#dceefb" stroke="#0b4f8a" stroke-width="5"/>
+    <circle cx="1280" cy="156" r="17" fill="#fce0ec" stroke="#d94e8a" stroke-width="5"/>
+    <circle cx="1484" cy="168" r="17" fill="#ffe3cf" stroke="#f15a24" stroke-width="5"/>
+    <circle cx="1424" cy="338" r="17" fill="#dceefb" stroke="#0b4f8a" stroke-width="5"/>
+  </g>
+
+  <!-- network graph -->
+  <g>
+    <g fill="none" stroke="#1e1e1e" stroke-width="4" opacity=".45" stroke-linecap="round">
+      <path d="M1060 720 L1182 628 M1060 720 L1300 700 M1182 628 L1300 700 M1300 700 L1410 600 M1300 700 L1388 812 M1182 628 L1410 600 M1410 600 L1502 720 M1388 812 L1502 720 M1182 628 L1215 826"/>
+    </g>
+    <g>
+      <circle cx="1060" cy="720" r="27" fill="#0b4f8a"/>
+      <circle cx="1182" cy="628" r="33" fill="#f15a24"/>
+      <circle cx="1300" cy="700" r="26" fill="#d94e8a"/>
+      <circle cx="1410" cy="600" r="30" fill="#2f8f5b"/>
+      <circle cx="1502" cy="720" r="22" fill="#0b4f8a"/>
+      <circle cx="1388" cy="812" r="28" fill="#f15a24"/>
+      <circle cx="1215" cy="826" r="20" fill="#d94e8a"/>
+      <circle cx="1310" cy="770" r="14" fill="#0b4f8a" opacity=".85"/>
+      <circle cx="1128" cy="776" r="12" fill="#2f8f5b" opacity=".9"/>
+      <circle cx="1460" cy="668" r="13" fill="#d94e8a" opacity=".9"/>
+    </g>
+  </g>
+</svg>

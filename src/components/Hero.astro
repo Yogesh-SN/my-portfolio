@@ -55,9 +55,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
   <div class="scroll-cue-row">
     <a href="#overview" class="scroll-cue animate-scroll-cue" aria-label="Scroll to overview">
-      <svg class="w-arrow" viewBox="0 0 28 64" fill="none" aria-hidden="true">
-        <line x1="14" y1="2" x2="14" y2="56" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M7 48 L14 60 L21 48" stroke="#1e1e1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <svg class="w-arrow" viewBox="0 0 40 92" fill="none" aria-hidden="true">
+        <line x1="20" y1="5" x2="20" y2="76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <path d="M5 63 L20 87 L35 63 Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
       </svg>
       <span class="cue-label">scroll_ase</span>
     </a>
@@ -132,8 +132,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .latest-text { line-height: 1.45; }
 
   .scroll-cue-row { position: relative; z-index: 10; display: flex; justify-content: center; padding-bottom: .5rem; }
-  .scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: .5rem; text-decoration: none; }
-  .w-arrow { width: 2.75rem; height: 6.5rem; }
+  .scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: .35rem; text-decoration: none; color: var(--charcoal); transition: color .2s ease; }
+  .w-arrow { width: 3.25rem; height: 7.5rem; color: inherit; transition: transform .25s ease, color .2s ease; }
+  .scroll-cue:hover { color: var(--blue); }
+  .scroll-cue:hover .w-arrow { transform: translateY(3px); }
   .cue-label {
     font-family: 'Inter Variable', Inter, sans-serif; font-style: italic; font-weight: 600;
     font-size: .8rem; color: var(--pink); background: rgba(252,224,236,.7);
