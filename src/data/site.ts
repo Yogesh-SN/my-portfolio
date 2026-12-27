@@ -7,7 +7,7 @@ export const profile = {
   pill: ['B.Sc. (Hons.) Biotechnology', 'Bioinformatics & Data Science'],
   email: 'yogeshnegi987@gmail.com',
   phoneDisplay: '+91 98209 95365',
-  linkedin: 'https://www.linkedin.com/in/yogesh-negi-b87126278',
+  linkedin: 'https://www.linkedin.com/in/yogesh-singh-negi-b87126278/',
   github: 'https://github.com/Yogesh-SN',
   cvPath: '/cv/Yogesh_Singh_Negi_CV.pdf',
   latestUpdate: {
