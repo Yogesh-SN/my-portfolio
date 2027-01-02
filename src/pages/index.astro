@@ -9,10 +9,13 @@ import ReactionTimeline from '../components/ReactionTimeline.vue';
 import BenchNotes from '../components/BenchNotes.astro';
 import Footer from '../components/Footer.astro';
 import { projects, reactions, coursework } from '../data/site';
+import { buildSearchIndex } from '../lib/searchIndex';
+
+const searchIndex = buildSearchIndex();
 ---
 
 <Layout>
-  <Header />
+  <Header searchIndex={searchIndex} />
   <main>
     <Hero />
     <Profile />

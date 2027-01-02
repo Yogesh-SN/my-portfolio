@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { CourseWork } from '../data/site';
+import { stripInline } from '../lib/richText';
+import InlineText from './InlineText.vue';
 
 const props = defineProps<{ coursework: CourseWork[]; baseUrl: string }>();
 
+const mounted = ref(false);
 const selectedId = ref<string | null>(null);
 const lastTrigger = ref<HTMLElement | null>(null);
 const drawerRef = ref<HTMLElement | null>(null);
@@ -22,23 +25,83 @@ function imgSrc(path?: string) {
   return props.baseUrl + path.replace(/^\//, '');
 }
 
-function openCourse(id: string, trigger?: HTMLElement | null) {
+function plainText(value: string | undefined) {
+  return stripInline(value ?? '');
+}
+
+function showCourse(id: string, trigger?: HTMLElement | null, updateHash = true) {
+  if (!props.coursework.some((c) => c.id === id)) return;
   if (trigger) lastTrigger.value = trigger;
+  showAll.value = true;
   selectedId.value = id;
-  document.body.style.overflow = 'hidden';
-  requestAnimationFrame(() => drawerRef.value?.querySelector<HTMLElement>('[data-autofocus]')?.focus());
+  if (updateHash && window.location.hash !== `#course-${id}`) {
+    history.pushState(null, '', `#course-${id}`);
+  }
 }
-function closeCourse() {
+
+function openCourse(id: string, trigger?: HTMLElement | null) {
+  showCourse(id, trigger, true);
+}
+
+function closeCourse(fromHistory = false) {
+  if (!selectedId.value && fromHistory) return;
   selectedId.value = null;
-  document.body.style.overflow = '';
-  lastTrigger.value?.focus();
+  if (!fromHistory) {
+    if (window.location.hash.startsWith('#course-')) {
+      history.pushState(null, '', '#coursework');
+    }
+    lastTrigger.value?.focus();
+  }
 }
+
+function syncFromHash() {
+  const match = window.location.hash.match(/^#course-(.+)$/);
+  const course = match ? props.coursework.find((c) => c.id === match[1]) : undefined;
+  if (course) {
+    showCourse(course.id, null, false);
+  } else {
+    selectedId.value = null;
+  }
+}
+
 function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape' && selectedId.value) closeCourse();
 }
-onMounted(() => window.addEventListener('keydown', onKeydown));
+
+function onOpenEvent(e: Event) {
+  const id = (e as CustomEvent<string>).detail;
+  if (id) openCourse(id);
+}
+
+function onCloseSheets() {
+  selectedId.value = null;
+}
+
+watch(selectedId, (id) => {
+  document.body.style.overflow = id ? 'hidden' : '';
+  if (id) {
+    nextTick(() => {
+      requestAnimationFrame(() => drawerRef.value?.querySelector<HTMLElement>('[data-autofocus]')?.focus());
+    });
+  }
+});
+
+onMounted(() => {
+  mounted.value = true;
+  syncFromHash();
+  window.addEventListener('hashchange', syncFromHash);
+  window.addEventListener('popstate', syncFromHash);
+  window.addEventListener('keydown', onKeydown);
+  window.addEventListener('open-course', onOpenEvent);
+  window.addEventListener('close-sheets', onCloseSheets);
+});
+
 onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', syncFromHash);
+  window.removeEventListener('popstate', syncFromHash);
   window.removeEventListener('keydown', onKeydown);
+  window.removeEventListener('open-course', onOpenEvent);
+  window.removeEventListener('close-sheets', onCloseSheets);
   document.body.style.overflow = '';
 });
 </script>
@@ -61,17 +124,17 @@ onBeforeUnmount(() => {
         <div class="card-top">
           <div>
             <span class="card-fig">{{ c.figure }}</span>
-            <h3 class="card-title">{{ c.title }}</h3>
+            <h3 class="card-title"><InlineText :text="c.title" /></h3>
             <p class="card-category">{{ c.category }}</p>
           </div>
           <span class="pink-tag">{{ c.status }}</span>
         </div>
-        <p class="card-hook">{{ c.hook }}</p>
-        <div class="reaction-line"><span class="rx-label">input</span> {{ c.input }}</div>
+        <p class="card-hook"><InlineText :text="c.hook" /></p>
+        <div class="reaction-line"><span class="rx-label">input</span> <InlineText :text="c.input" /></div>
         <div class="reaction-line enzyme-line"><span class="pink-tag">{{ c.enzyme }}</span></div>
-        <div class="reaction-line"><span class="rx-label">output</span> {{ c.output }}</div>
+        <div class="reaction-line"><span class="rx-label">output</span> <InlineText :text="c.output" /></div>
         <div class="card-tags">
-          <span v-for="t in c.tags" :key="t" class="tag">{{ t }}</span>
+          <span v-for="t in c.tags" :key="t" class="tag"><InlineText :text="t" /></span>
         </div>
         <button type="button" class="open-btn" :data-course="c.id" @click="openCourse(c.id, $event.currentTarget as HTMLElement)">
           View mechanism sheet <span aria-hidden="true">→</span>
@@ -92,31 +155,33 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <div v-if="selected" class="overlay" role="presentation" @click.self="closeCourse">
-      <div ref="drawerRef" class="drawer" role="dialog" aria-modal="true" :aria-labelledby="`drawer-title-${selected.id}`">
-        <button type="button" class="close-btn" data-autofocus @click="closeCourse" aria-label="Close mechanism sheet">✕</button>
+    <Teleport v-if="mounted" to="body">
+      <div v-if="selected" class="overlay" role="presentation" @click.self="closeCourse()">
+        <div ref="drawerRef" class="drawer" role="dialog" aria-modal="true" :aria-labelledby="`drawer-title-${selected.id}`">
+        <button type="button" class="close-btn" data-autofocus @click="closeCourse()" aria-label="Close mechanism sheet">✕</button>
         <p class="drawer-fig">{{ selected.figure }} · {{ selected.category }}</p>
-        <h3 :id="`drawer-title-${selected.id}`" class="drawer-title">{{ selected.title }}</h3>
+        <h3 :id="`drawer-title-${selected.id}`" class="drawer-title"><InlineText :text="selected.title" /></h3>
         <p class="drawer-status"><span class="pink-tag">{{ selected.status }}</span></p>
-        <img v-if="selected.image" :src="imgSrc(selected.image)" :alt="selected.imageCaption || selected.title" class="drawer-img" />
-        <p v-if="selected.imageCaption" class="drawer-caption">{{ selected.imageCaption }}</p>
+        <img v-if="selected.image" :src="imgSrc(selected.image)" :alt="plainText(selected.imageCaption || selected.title)" class="drawer-img" />
+        <p v-if="selected.imageCaption" class="drawer-caption"><InlineText :text="selected.imageCaption" /></p>
         <div class="rx-box">
-          <p><span class="rx-label">Input</span> {{ selected.input }}</p>
+          <p><span class="rx-label">Input</span> <InlineText :text="selected.input" /></p>
           <p><span class="pink-tag">{{ selected.enzyme }}</span></p>
-          <p><span class="rx-label">Output</span> {{ selected.output }}</p>
+          <p><span class="rx-label">Output</span> <InlineText :text="selected.output" /></p>
         </div>
         <h4 class="drawer-h">Abstract — mechanism</h4>
         <ol class="mechanism-list">
-          <li v-for="(para, i) in selected.mechanism" :key="i">{{ para }}</li>
+          <li v-for="(para, i) in selected.mechanism" :key="i"><InlineText :text="para" /></li>
         </ol>
         <div class="drawer-tags">
-          <span v-for="t in selected.tags" :key="t" class="tag">{{ t }}</span>
+          <span v-for="t in selected.tags" :key="t" class="tag"><InlineText :text="t" /></span>
         </div>
         <div v-if="selected.links.length" class="drawer-links">
           <a v-for="l in selected.links" :key="l.href" :href="l.href" target="_blank" rel="noopener">{{ l.label }} ↗</a>
         </div>
       </div>
-    </div>
+      </div>
+    </Teleport>
   </section>
 </template>
 
@@ -141,6 +206,7 @@ onBeforeUnmount(() => {
 .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; margin-bottom: .6rem; }
 .card-fig { font-family: 'Barlow Condensed', sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
 .card-title { margin: .15rem 0 0; font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 700; text-transform: uppercase; line-height: 1.05; color: var(--blue); }
+.card-title :deep(em), .drawer-title :deep(em) { text-transform: none; }
 .card-category { margin: .3rem 0 0; font-family: 'Inter Variable', Inter, sans-serif; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: rgba(30,30,30,.6); }
 .card-hook { font-size: .96rem; line-height: 1.6; margin: 0 0 .9rem; }
 .rx-label { font-family: 'Inter Variable', Inter, sans-serif; font-style: italic; font-weight: 600; font-size: .72rem; color: var(--blue); margin-right: .35rem; }

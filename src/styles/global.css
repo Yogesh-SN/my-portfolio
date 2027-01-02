@@ -112,6 +112,12 @@ html.js .reveal:not(.in) .enzyme-label-group { opacity: 0; }
 .protein-float-a { animation: floatSlow 5.5s ease-in-out infinite; }
 .protein-float-b { animation: floatReverse 6.5s ease-in-out infinite; }
 
+@keyframes searchLocate {
+  0%, 45% { background-color: rgba(252, 224, 236, .9); box-shadow: 0 0 0 6px rgba(252, 224, 236, .9); }
+  100% { background-color: transparent; box-shadow: 0 0 0 6px transparent; }
+}
+.search-located { animation: searchLocate 2.2s ease-out; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

@@ -1,24 +1,28 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { Reaction } from '../data/site';
+import { stripInline } from '../lib/richText';
+import InlineText from './InlineText.vue';
 
 const props = defineProps<{ reactions: Reaction[] }>();
 
 const filters = [
   { label: 'Internships', kind: 'Research' },
-  { label: 'Projects', kind: 'Project' },
   { label: 'Awards & Leadership', kind: 'Awards & Leadership' },
 ] as const;
 type FilterKind = (typeof filters)[number]['kind'];
-const active = ref<FilterKind>('Project');
+const active = ref<FilterKind>('Research');
 
 const kindLabels: Record<Reaction['kind'], string> = {
   Research: 'Internships',
-  Project: 'Projects',
   'Awards & Leadership': 'Awards & Leadership',
 };
 
 const visible = computed(() => props.reactions.filter((r) => r.kind === active.value));
+
+function plainText(value: string | undefined) {
+  return stripInline(value ?? '');
+}
 
 function openProject(id?: string) {
   if (!id) return;
@@ -26,33 +30,122 @@ function openProject(id?: string) {
 }
 
 // Local mechanism drawer for entries carrying their own abstract (e.g. Biozone talks)
+const mounted = ref(false);
 const selected = ref<Reaction | null>(null);
 const lastTrigger = ref<HTMLElement | null>(null);
 const drawerRef = ref<HTMLElement | null>(null);
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+let locateTimer: number | undefined;
 
 function imgSrc(path?: string) {
   if (!path) return undefined;
   return `${baseUrl}${path.replace(/^\//, '')}`;
 }
 
-function openAbstract(r: Reaction, trigger?: HTMLElement | null) {
-  if (trigger) lastTrigger.value = trigger;
-  selected.value = r;
-  document.body.style.overflow = 'hidden';
+function setHash(hash: string) {
+  if (window.location.hash !== hash) history.pushState(null, '', hash);
+}
+
+function focusDrawer() {
   requestAnimationFrame(() => drawerRef.value?.querySelector<HTMLElement>('[data-autofocus]')?.focus());
 }
-function closeAbstract() {
+
+function locateEntry(id: string) {
+  const entry = document.getElementById(`reaction-${id}`);
+  if (!entry) return;
+  entry.closest('.reveal')?.classList.add('in');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  entry.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  entry.focus({ preventScroll: true });
+  entry.classList.add('is-located');
+  if (locateTimer) window.clearTimeout(locateTimer);
+  locateTimer = window.setTimeout(() => entry.classList.remove('is-located'), 2600);
+}
+
+function showAbstract(reaction: Reaction, trigger?: HTMLElement | null, updateHash = true) {
+  if (trigger) lastTrigger.value = trigger;
+  active.value = reaction.kind;
+  selected.value = reaction;
+  document.body.style.overflow = 'hidden';
+  if (updateHash) setHash(`#reaction-${reaction.id}`);
+  focusDrawer();
+}
+
+function closeAbstract(fromHistory = false) {
+  if (!selected.value && fromHistory) return;
   selected.value = null;
   document.body.style.overflow = '';
-  lastTrigger.value?.focus();
+  if (!fromHistory) {
+    if (window.location.hash.startsWith('#reaction-')) {
+      history.pushState(null, '', '#reactions');
+    }
+    lastTrigger.value?.focus();
+  }
 }
+
+function openReactionById(id: string, fromHash = false) {
+  const reaction = props.reactions.find((item) => item.id === id);
+  if (!reaction) return;
+
+  active.value = reaction.kind;
+  if (reaction.abstract) {
+    showAbstract(reaction, null, !fromHash);
+    return;
+  }
+
+  selected.value = null;
+  document.body.style.overflow = '';
+  if (!fromHash) setHash(`#reaction-${reaction.id}`);
+  nextTick(() => locateEntry(reaction.id));
+}
+
+function syncFromHash() {
+  const match = window.location.hash.match(/^#reaction-(.+)$/);
+  const reaction = match ? props.reactions.find((item) => item.id === match[1]) : undefined;
+  if (reaction) {
+    if (reaction.abstract) {
+      active.value = reaction.kind;
+      if (selected.value?.id !== reaction.id) showAbstract(reaction, null, false);
+    } else {
+      openReactionById(reaction.id, true);
+    }
+    return;
+  }
+  selected.value = null;
+  document.body.style.overflow = '';
+}
+
 function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape' && selected.value) closeAbstract();
 }
-onMounted(() => window.addEventListener('keydown', onKeydown));
+
+function onOpenReactionEvent(e: Event) {
+  const id = (e as CustomEvent<string>).detail;
+  if (id) openReactionById(id);
+}
+
+function onCloseSheets() {
+  selected.value = null;
+  document.body.style.overflow = '';
+}
+
+onMounted(() => {
+  mounted.value = true;
+  syncFromHash();
+  window.addEventListener('hashchange', syncFromHash);
+  window.addEventListener('popstate', syncFromHash);
+  window.addEventListener('keydown', onKeydown);
+  window.addEventListener('open-reaction', onOpenReactionEvent);
+  window.addEventListener('close-sheets', onCloseSheets);
+});
+
 onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', syncFromHash);
+  window.removeEventListener('popstate', syncFromHash);
   window.removeEventListener('keydown', onKeydown);
+  window.removeEventListener('open-reaction', onOpenReactionEvent);
+  window.removeEventListener('close-sheets', onCloseSheets);
+  if (locateTimer) window.clearTimeout(locateTimer);
   document.body.style.overflow = '';
 });
 </script>
@@ -65,7 +158,7 @@ onBeforeUnmount(() => {
       <span class="chapter-num">05</span>
       <h2 id="reactions-title" class="section-title">Catalyzed Reactions</h2>
       <p class="section-sub">
-        Internships, projects, awards and leadership — each entry a reaction: conditions in, a role
+        Internships, training, awards and leadership — each entry a reaction: conditions in, a role
         (the enzyme) acting, outcomes out.
       </p>
     </div>
@@ -85,13 +178,19 @@ onBeforeUnmount(() => {
     </div>
 
     <ol class="timeline">
-      <li v-for="r in visible" :key="r.title + r.date" class="entry">
+      <li
+        v-for="r in visible"
+        :id="`reaction-${r.id}`"
+        :key="r.id"
+        class="entry"
+        tabindex="-1"
+      >
         <div class="entry-meta">
           <span class="entry-date">{{ r.date }}</span>
           <span class="entry-kind">{{ kindLabels[r.kind] }}</span>
         </div>
         <div class="entry-body">
-          <h3 class="entry-title">{{ r.title }}</h3>
+          <h3 class="entry-title"><InlineText :text="r.title" /></h3>
           <p class="entry-org">{{ r.org }}</p>
           <p class="entry-reaction">
             <span class="rx-substrate">context</span>
@@ -100,9 +199,9 @@ onBeforeUnmount(() => {
             <span class="rx-arrow" aria-hidden="true">⟶</span>
             <span class="rx-product">outcome</span>
           </p>
-          <p class="entry-outcome">{{ r.outcome }}</p>
+          <p class="entry-outcome"><InlineText :text="r.outcome" /></p>
           <div class="entry-foot">
-            <span v-for="s in r.skills" :key="s" class="tag">{{ s }}</span>
+            <span v-for="s in r.skills" :key="s" class="tag"><InlineText :text="s" /></span>
             <button v-if="r.abstract" type="button" class="entry-link" @click="openAbstract(r, $event.currentTarget as HTMLElement)">
               View mechanism →
             </button>
@@ -115,26 +214,28 @@ onBeforeUnmount(() => {
     </ol>
     <p v-if="!visible.length" class="empty">No reactions in this category yet.</p>
 
-    <div v-if="selected" class="overlay" role="presentation" @click.self="closeAbstract">
-      <div ref="drawerRef" class="drawer" role="dialog" aria-modal="true" aria-labelledby="reaction-drawer-title">
-        <button type="button" class="close-btn" data-autofocus @click="closeAbstract" aria-label="Close mechanism">✕</button>
+    <Teleport v-if="mounted" to="body">
+      <div v-if="selected" class="overlay" role="presentation" @click.self="closeAbstract()">
+        <div ref="drawerRef" class="drawer" role="dialog" aria-modal="true" aria-labelledby="reaction-drawer-title">
+        <button type="button" class="close-btn" data-autofocus @click="closeAbstract()" aria-label="Close mechanism">✕</button>
         <p class="drawer-fig">{{ selected.date }} · {{ kindLabels[selected.kind] }}</p>
-        <h3 id="reaction-drawer-title" class="drawer-title">{{ selected.title }}</h3>
+        <h3 id="reaction-drawer-title" class="drawer-title"><InlineText :text="selected.title" /></h3>
         <p class="drawer-org">{{ selected.org }}</p>
-        <img v-if="selected.image" :src="imgSrc(selected.image)" :alt="selected.imageCaption || selected.title" class="drawer-img" />
-        <p v-if="selected.imageCaption" class="drawer-caption">{{ selected.imageCaption }}</p>
+        <img v-if="selected.image" :src="imgSrc(selected.image)" :alt="plainText(selected.imageCaption || selected.title)" class="drawer-img" />
+        <p v-if="selected.imageCaption" class="drawer-caption"><InlineText :text="selected.imageCaption" /></p>
         <div class="rx-box">
           <span class="pink-tag">{{ selected.enzyme }}</span>
         </div>
         <h4 class="drawer-h">Abstract — mechanism</h4>
         <ol class="mechanism-list">
-          <li v-for="(para, i) in selected.abstract" :key="i">{{ para }}</li>
+          <li v-for="(para, i) in selected.abstract" :key="i"><InlineText :text="para" /></li>
         </ol>
         <div v-if="selected.links?.length" class="drawer-links">
           <a v-for="l in selected.links" :key="l.href" :href="l.href" target="_blank" rel="noopener">{{ l.label }} ↗</a>
         </div>
+        </div>
       </div>
-    </div>
+    </Teleport>
   </section>
 </template>
 
@@ -174,7 +275,10 @@ onBeforeUnmount(() => {
 .filter-btn.active { background: var(--blue); color: #fff; }
 
 .timeline { list-style: none; margin: 0; padding: 0 0 0 1.6rem; border-left: 2px solid var(--charcoal); position: relative; }
-.entry { position: relative; padding: 0 0 1.8rem 1.2rem; }
+.entry { position: relative; padding: 0 0 1.8rem 1.2rem; border-radius: 2px; transition: background-color .25s ease, box-shadow .25s ease; }
+.entry:focus { outline: none; }
+.entry:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.entry.is-located { background: rgba(252, 224, 236, .75); box-shadow: 0 0 0 8px rgba(252, 224, 236, .75); }
 .entry::before {
   /* centred on the 2px timeline rule: line centre sits 1.6rem + 1px left of the entry */
   content: ''; position: absolute; left: calc(-1.6rem - 8px); top: .35rem;
@@ -185,6 +289,7 @@ onBeforeUnmount(() => {
 .entry-date { font-family: 'Inter Variable', Inter, sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--blue); }
 .entry-kind { font-family: 'Inter Variable', Inter, sans-serif; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: rgba(30,30,30,.55); }
 .entry-title { margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 700; text-transform: uppercase; line-height: 1.1; color: var(--blue); }
+.entry-title :deep(em), .drawer-title :deep(em) { text-transform: none; }
 .entry-org { margin: .25rem 0 .5rem; font-style: italic; font-size: .92rem; color: rgba(30,30,30,.75); }
 .entry-reaction { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: 0 0 .55rem; font-family: 'Inter Variable', Inter, sans-serif; font-size: .78rem; color: rgba(30,30,30,.7); }
 .rx-arrow { color: var(--charcoal); font-weight: 700; font-size: 1.05rem; }

@@ -5,7 +5,7 @@ condensed blue titles, orange chapter numbers, pink “enzyme” labels, and thi
 reaction arrows that carry information instead of just decorating.
 
 Built with **Astro** (static output, minimal JS) + **Vue islands** for the
-interactive parts (project mechanism sheets, timeline filters).
+interactive parts (project mechanism sheets, timeline filters, site-wide search).
 
 ## Run locally
 
@@ -27,16 +27,30 @@ All content lives in [`src/data/site.ts`](src/data/site.ts):
 - `projects` — each project is a “reaction”: input → enzyme (method) → output,
   plus mechanism paragraphs, metrics, optional pipeline stages, tags and links.
   Setting `id` values keeps `Catalyzed Reactions` and `Bench Notes` links working.
-- `reactions` — the “Catalyzed Reactions” timeline (internships, projects,
-  awards & leadership). Each entry has a `kind` used by the filters.
+- `reactions` — the “Catalyzed Reactions” timeline (internships, training,
+  awards & leadership). Each entry has a `kind` used by the filters. Projects
+  live only in `projects` (Chapter 03).
 - `benchNotes` — latest additions / papers-being-read style entries.
 - `coursework` — Course Work cards; the first two entries stay visible and any
   further entries sit behind the section’s expand/collapse button.
 - `education`, `skills` — profile chapter data.
 
+Wrap organism names in single asterisks so they render italic with the correct
+capitalisation, e.g. `*Escherichia coli*` and `*E. coli*`; the same markup works
+in titles, hooks, inputs, captions, tags and mechanism paragraphs. Search
+strips the markup for matching and re-applies italics in excerpts automatically.
+
 To add a project: append an object to `projects` (copy the Jatamansi entry for
 the staged-pipeline format). To log new history: prepend an entry to
-`reactions` with the newest date first.
+`reactions` with the newest date first. Give every reaction and bench note a
+unique `id`: search results use these for deep links (`#reaction-<id>`,
+`#note-<id>`).
+
+Search is generated at build time from all of the content above; there is no
+backend. It covers projects, coursework (including collapsed cards), timeline
+entries and abstracts, bench notes, profile/education/skills and contact.
+Optional aliases and keywords can be added in
+[`src/lib/searchIndex.ts`](src/lib/searchIndex.ts).
 
 ## Images
 

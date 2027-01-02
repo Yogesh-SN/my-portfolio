@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { Project } from '../data/site';
+import { stripInline } from '../lib/richText';
+import InlineText from './InlineText.vue';
 
 const props = defineProps<{ projects: Project[]; baseUrl: string }>();
 
+const mounted = ref(false);
 const selectedId = ref<string | null>(null);
 const lastTrigger = ref<HTMLElement | null>(null);
 const drawerRef = ref<HTMLElement | null>(null);
@@ -13,6 +16,10 @@ const selected = computed(() => props.projects.find((p) => p.id === selectedId.v
 function imgSrc(path?: string) {
   if (!path) return undefined;
   return props.baseUrl + path.replace(/^\//, '');
+}
+
+function plainText(value: string | undefined) {
+  return stripInline(value ?? '');
 }
 
 function openProject(id: string, trigger?: HTMLElement | null) {
@@ -45,6 +52,10 @@ function onOpenEvent(e: Event) {
   if (id) openProject(id);
 }
 
+function onCloseSheets() {
+  if (selectedId.value) selectedId.value = null;
+}
+
 watch(selectedId, (id) => {
   document.body.style.overflow = id ? 'hidden' : '';
   if (id) {
@@ -53,11 +64,13 @@ watch(selectedId, (id) => {
 });
 
 onMounted(() => {
+  mounted.value = true;
   syncFromHash();
   window.addEventListener('hashchange', syncFromHash);
   window.addEventListener('popstate', syncFromHash);
   window.addEventListener('keydown', onKeydown);
   window.addEventListener('open-project', onOpenEvent);
+  window.addEventListener('close-sheets', onCloseSheets);
 });
 
 onBeforeUnmount(() => {
@@ -65,6 +78,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('popstate', syncFromHash);
   window.removeEventListener('keydown', onKeydown);
   window.removeEventListener('open-project', onOpenEvent);
+  window.removeEventListener('close-sheets', onCloseSheets);
   document.body.style.overflow = '';
 });
 
@@ -81,7 +95,7 @@ const stageBadge: Record<string, string> = {
     <div class="section-head">
       <span class="chapter-word">chapter</span>
       <span class="chapter-num">03</span>
-      <h2 id="projects-title" class="section-title">Selected Work</h2>
+      <h2 id="projects-title" class="section-title">Projects</h2>
       <p class="section-sub">
         One substrate — a profile — diverging through methods into projects. Open any box for its
         mechanism sheet: inputs, transformation, outputs, and what is still planned.
@@ -140,26 +154,26 @@ const stageBadge: Record<string, string> = {
         <div class="card-top">
           <div>
             <span class="card-fig">{{ p.figure }}</span>
-            <h3 class="card-title">{{ p.title }}</h3>
+            <h3 class="card-title"><InlineText :text="p.title" /></h3>
             <p class="card-category">{{ p.category }}</p>
           </div>
           <span v-if="p.id === 'jatamansi-interactomics'" class="pink-tag">flagship</span>
         </div>
 
-        <p class="card-hook">{{ p.hook }}</p>
+        <p class="card-hook"><InlineText :text="p.hook" /></p>
 
         <div class="reaction-line">
-          <span class="rx-label">input</span> {{ p.input }}
+          <span class="rx-label">input</span> <InlineText :text="p.input" />
         </div>
         <div class="reaction-line enzyme-line">
           <span class="pink-tag">{{ p.enzyme }}</span>
         </div>
         <div class="reaction-line">
-          <span class="rx-label">output</span> {{ p.output }}
+          <span class="rx-label">output</span> <InlineText :text="p.output" />
         </div>
 
         <div class="card-tags">
-          <span v-for="t in p.tags.slice(0, 5)" :key="t" class="tag">{{ t }}</span>
+          <span v-for="t in p.tags.slice(0, 5)" :key="t" class="tag"><InlineText :text="t" /></span>
         </div>
 
         <button
@@ -175,39 +189,40 @@ const stageBadge: Record<string, string> = {
     </div>
 
     <!-- Mechanism sheet drawer -->
-    <div v-if="selected" class="overlay" role="presentation" @click.self="closeProject">
-      <div
-        ref="drawerRef"
-        class="drawer"
-        role="dialog"
-        aria-modal="true"
-        :aria-labelledby="`drawer-title-${selected.id}`"
-      >
+    <Teleport v-if="mounted" to="body">
+      <div v-if="selected" class="overlay" role="presentation" @click.self="closeProject">
+        <div
+          ref="drawerRef"
+          class="drawer"
+          role="dialog"
+          aria-modal="true"
+          :aria-labelledby="`drawer-title-${selected.id}`"
+        >
         <button type="button" class="close-btn" data-autofocus @click="closeProject" aria-label="Close mechanism sheet">✕</button>
 
         <p class="drawer-fig">{{ selected.figure }} · {{ selected.category }}</p>
-        <h3 :id="`drawer-title-${selected.id}`" class="drawer-title">{{ selected.title }}</h3>
-        <p class="drawer-status"><span class="pink-tag">{{ selected.status }}</span></p>
+        <h3 :id="`drawer-title-${selected.id}`" class="drawer-title"><InlineText :text="selected.title" /></h3>
+        <p class="drawer-status"><span class="pink-tag"><InlineText :text="selected.status" /></span></p>
 
-        <img v-if="selected.image" :src="imgSrc(selected.image)" :alt="selected.imageCaption" class="drawer-img" />
-        <p v-if="selected.imageCaption" class="drawer-caption">{{ selected.imageCaption }}</p>
+        <img v-if="selected.image" :src="imgSrc(selected.image)" :alt="plainText(selected.imageCaption || selected.title)" class="drawer-img" />
+        <p v-if="selected.imageCaption" class="drawer-caption"><InlineText :text="selected.imageCaption" /></p>
 
         <div class="rx-box">
-          <p><span class="rx-label">Input</span> {{ selected.input }}</p>
+          <p><span class="rx-label">Input</span> <InlineText :text="selected.input" /></p>
           <p><span class="pink-tag">{{ selected.enzyme }}</span></p>
-          <p><span class="rx-label">Output</span> {{ selected.output }}</p>
+          <p><span class="rx-label">Output</span> <InlineText :text="selected.output" /></p>
         </div>
 
         <div v-if="selected.metrics" class="metrics">
           <div v-for="m in selected.metrics" :key="m.label">
             <span class="metric-value">{{ m.value }}</span>
-            <span class="metric-label">{{ m.label }}</span>
+            <span class="metric-label"><InlineText :text="m.label" /></span>
           </div>
         </div>
 
         <h4 class="drawer-h">Mechanism</h4>
         <ol class="mechanism-list">
-          <li v-for="(para, i) in selected.mechanism" :key="i">{{ para }}</li>
+          <li v-for="(para, i) in selected.mechanism" :key="i"><InlineText :text="para" /></li>
         </ol>
 
         <template v-if="selected.stages">
@@ -216,8 +231,8 @@ const stageBadge: Record<string, string> = {
             <li v-for="(s, i) in selected.stages" :key="s.label" class="stage" :data-status="s.status">
               <span class="stage-num">{{ i + 1 }}</span>
               <span class="stage-body">
-                <span class="stage-label">{{ s.label }}</span>
-                <span class="stage-detail">{{ s.detail }}</span>
+                <span class="stage-label"><InlineText :text="s.label" /></span>
+                <span class="stage-detail"><InlineText :text="s.detail" /></span>
               </span>
               <span class="stage-badge" :class="s.status">{{ stageBadge[s.status] }}</span>
               <span v-if="i < (selected.stages?.length ?? 0) - 1" class="stage-arrow" aria-hidden="true">↓</span>
@@ -235,14 +250,15 @@ const stageBadge: Record<string, string> = {
         </template>
 
         <div class="drawer-tags">
-          <span v-for="t in selected.tags" :key="t" class="tag">{{ t }}</span>
+          <span v-for="t in selected.tags" :key="t" class="tag"><InlineText :text="t" /></span>
         </div>
 
         <div v-if="selected.links.length" class="drawer-links">
           <a v-for="l in selected.links" :key="l.href" :href="l.href" target="_blank" rel="noopener">{{ l.label }} ↗</a>
         </div>
       </div>
-    </div>
+      </div>
+    </Teleport>
   </section>
 </template>
 
@@ -274,6 +290,7 @@ const stageBadge: Record<string, string> = {
 .card-fig { font-family: 'Barlow Condensed', sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
 .card-title { margin: .15rem 0 0; font-family: 'Barlow Condensed', sans-serif; font-size: 1.55rem; font-weight: 700; text-transform: uppercase; line-height: 1.05; color: var(--blue); }
 .card.flagship .card-title { font-size: 1.9rem; }
+.card-title :deep(em), .drawer-title :deep(em) { text-transform: none; }
 .card-category { margin: .3rem 0 0; font-family: 'Inter Variable', Inter, sans-serif; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: rgba(30,30,30,.6); }
 .card-hook { font-size: .96rem; line-height: 1.6; margin: 0 0 .9rem; }
 .rx-label { font-family: 'Inter Variable', Inter, sans-serif; font-style: italic; font-weight: 600; font-size: .72rem; color: var(--blue); margin-right: .35rem; }

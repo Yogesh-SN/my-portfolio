@@ -4,6 +4,7 @@ export const profile = {
   description:
     'Portfolio of Yogesh Singh Negi, undergraduate in Biotechnology (Minor in Bioinformatics) and Data Science, working across wet-lab research, genome-scale metabolic modelling, and computational biology.',
   subtitle: 'My portfolio website!',
+  lede: 'Dual-degree undergraduate bridging wet-lab biotechnology with bioinformatics, metabolic modelling and data science — currently working on genome-scale metabolic modelling in cyanobacteria (with a protein engineering problem planned next), and writing a review on plant & alternative proteins.',
   pill: ['B.Sc. (Hons.) Biotechnology', 'Bioinformatics & Data Science'],
   email: 'yogeshnegi987@gmail.com',
   phoneDisplay: '+91 98209 95365',
@@ -51,7 +52,7 @@ export const projects: Project[] = [
     category: 'Computational chemistry · Network pharmacology',
     branchLabel: 'admet_prioritization_transferase',
     title: 'Jatamansi Interactomics',
-    hook: 'An in-silico pipeline that builds a phytochemical database for Nardostachys jatamansi, prioritises compounds by predicted ADMET properties, and targets epilepsy-relevant proteins for docking.',
+    hook: 'An in-silico pipeline that builds a phytochemical database for *Nardostachys jatamansi*, prioritises compounds by predicted ADMET properties, and targets epilepsy-relevant proteins for docking.',
     input: 'One medicinal plant, three compound sources (IMPPAT, COCONUT, PubMed/BIMP)',
     enzyme: 'phytochemical_curation + admet_prioritization',
     output: 'A ranked candidate pool ready for target prediction, networks, and docking',
@@ -60,7 +61,7 @@ export const projects: Project[] = [
     mechanism: [
       'Integrated IMPPAT 3.0, COCONUT, PubMed literature and BIMP into a single deduplicated compound table, resolving every entry through PubChem PUG REST (ambiguous lookups are left blank for manual review rather than guessed).',
       'Ran all 311 compounds through ADMET-AI 2.0.1 with RDKit descriptors: compounds predicted to be AMES/hERG/DILI/ClinTox/carcinogen risks at probability ≥ 0.5 are vetoed, and the remainder are ranked by a direction-corrected composite DrugBank-percentile score.',
-      'Started stage 5 (disease-gene identification) with a GEO Datasets search for the broad term “Epilepsy” (4,544 hits; 650 Series). Metadata screening and a file-level raw-count audit narrowed these to 36 bulk RNA-seq studies with raw integer counts — 7 human and 29 animal (20 mouse, 7 rat, 1 zebrafish, 1 Xenopus). Per-study DESeq2, cross-study recurrence ranking and STRING network analysis are next; target prediction, networks and docking remain planned.',
+      'Started stage 5 (disease-gene identification) with a GEO Datasets search for the broad term “Epilepsy” (4,544 hits; 650 Series). Metadata screening and a file-level raw-count audit narrowed these to 36 bulk RNA-seq studies with raw integer counts — 7 human and 29 animal (20 mouse, 7 rat, 1 zebrafish, 1 *Xenopus*). Per-study DESeq2, cross-study recurrence ranking and STRING network analysis are next; target prediction, networks and docking remain planned.',
     ],
     metrics: [
       { value: '311', label: 'final compounds with SMILES' },
@@ -79,7 +80,7 @@ export const projects: Project[] = [
     ],
     image: '/images/sheets/jatamansi-interactomics.webp',
     imageCaption:
-      'Representative illustration — Nardostachys jatamansi with a stylised compound and interaction network (placeholder artwork, not project output).',
+      'Representative illustration — *Nardostachys jatamansi* with a stylised compound and interaction network (placeholder artwork, not project output).',
     links: [
       { label: 'GitHub repository', href: 'https://github.com/Yogesh-SN/jatamansi-interactomics' },
     ],
@@ -90,8 +91,8 @@ export const projects: Project[] = [
     category: 'Structural bioinformatics',
     branchLabel: 'structural_modeling_kinase',
     title: 'EgVIT1 Structural Analysis & Mutagenesis',
-    hook: 'Structural analysis of the Eucalyptus grandis vacuolar iron transporter EgVIT1, with six targeted mutations modelled to probe metal-ion binding.',
-    input: 'EgVIT1 structure (Eucalyptus grandis VIT1, PDB 6IU3)',
+    hook: 'Structural analysis of the *Eucalyptus grandis* vacuolar iron transporter EgVIT1, with six targeted mutations modelled to probe metal-ion binding.',
+    input: 'EgVIT1 structure (*Eucalyptus grandis* VIT1, PDB 6IU3)',
     enzyme: 'structural_modeling_kinase',
     output: 'Six targeted mutations assessed for metal-binding geometry — proposed relevance to blue-rose pigmentation',
     tags: ['EgVIT1', '6IU3', 'Structural analysis', 'Mutagenesis', 'Metal binding'],
@@ -120,9 +121,9 @@ export const projects: Project[] = [
     figure: 'Figure 3–3',
     category: 'Genome annotation',
     branchLabel: 'genome_annotation_polymerase',
-    title: 'Pseudoalteromonas haloplanktis Genome Annotation',
-    hook: 'Genome annotation and pathway analysis of the cold-adapted marine bacterium Pseudoalteromonas haloplanktis — including its vitamin B12 production potential.',
-    input: 'Assembled P. haloplanktis genome (NZ_CAMAPB010000001.1, Illumina NextSeq 500)',
+    title: '*Pseudoalteromonas haloplanktis* Genome Annotation',
+    hook: 'Genome annotation and pathway analysis of the cold-adapted marine bacterium *Pseudoalteromonas haloplanktis* — including its vitamin B12 production potential.',
+    input: 'Assembled *P. haloplanktis* genome (NZ_CAMAPB010000001.1, Illumina NextSeq 500)',
     enzyme: 'genome_annotation_polymerase',
     output: 'Annotated metabolic pathways: B12 biosynthesis, metabolic-engineering targets, cold-active enzymes',
     tags: ['Genome annotation', 'metabolic pathways', 'Vitamin B12', 'Cold-active enzymes'],
@@ -140,7 +141,7 @@ export const projects: Project[] = [
     ],
     image: '/images/sheets/genome-annotation.webp',
     imageCaption:
-      'Circular genome annotation map from the project presentation (Proksee/CGView rendering of the P. haloplanktis assembly).',
+      'Circular genome annotation map from the project presentation (Proksee/CGView rendering of the *P. haloplanktis* assembly).',
     links: [
       { label: 'Presentation (Canva)', href: 'https://canva.link/mm7h4wde6vvxzyp' },
       { label: 'Colab: functional genome annotation', href: 'https://colab.research.google.com/drive/1IkgW48w7Hi_04siQqkO0oNSNdJKeFWOT?usp=sharing' },
@@ -250,9 +251,10 @@ export const projects: Project[] = [
 ];
 
 export type Reaction = {
+  id: string;
   date: string;
   period: string;
-  kind: 'Research' | 'Project' | 'Awards & Leadership';
+  kind: 'Research' | 'Awards & Leadership';
   title: string;
   org: string;
   enzyme: string;
@@ -289,10 +291,10 @@ export const coursework: CourseWork[] = [
     category: 'Semester IV · Basics of Immunology & Virology',
     title: 'Bovine Viral Diarrhea Virus',
     hook: 'Learning virus structure through models: BVDV genome, structural proteins, pathogenesis and immune evasion.',
-    input: 'BVDV (Pestivirus A/B, family Flaviviridae)',
+    input: 'BVDV (*Pestivirus A/B*, family *Flaviviridae*)',
     enzyme: 'viral_evasion_polymerase',
     output: 'Mechanistic account from entry and polyprotein processing to persistently infected calves',
-    tags: ['Pestivirus', 'Flaviviridae', 'Immune evasion', 'PI calves'],
+    tags: ['*Pestivirus*', '*Flaviviridae*', 'Immune evasion', 'PI calves'],
     status: 'Course presentation',
     mechanism: [
       'BVDV is an enveloped, roughly spherical (~50–65 nm) positive-sense ssRNA pestivirus (12.3–16.5 kb, single ORF) whose major structural proteins are C (p14), Erns, E1 and E2. Entry at oral/nasal mucosa uses Erns/E1/E2-mediated attachment (e.g. CD46) and membrane fusion, after which the genome is translated as one polyprotein and cleaved into structural and non-structural proteins in membrane-associated replication complexes.',
@@ -365,8 +367,8 @@ export const coursework: CourseWork[] = [
     mechanism: [
       'Both lineages run the same chemistry: a GT-2 glycosyltransferase (EC 2.4.1.12, cellulose synthase) transfers glucose from UDP-glucose to the 4-OH of the growing glucan, forming β-(1→4) linkages. The reaction uses a conserved GT-A catalytic fold, with an aspartate activating the acceptor for nucleophilic attack on C1 of UDP-glucose.',
       'Plant architecture: hexameric rosette cellulose synthase complexes (CSCs) at the plasma membrane, guided along cortical microtubules by CSI1/POM2 and associated proteins, with sucrose synthase (Susy) channelling UDP-glucose near the membrane. The rosette extrudes multiple glucan chains that coalesce into 36-chain cellulose microfibrils in the cell wall.',
-      'Bacterial architecture: the bcsABCD trans-envelope system of Komagataeibacter xylinus. BcsA is the inner-membrane glycosyltransferase with a C-terminal PilZ domain; c-di-GMP binding relieves autoinhibition and activates synthesis. BcsB is periplasmic, while BcsC and BcsD guide the emergent chain across the envelope to form pellicles and biofilm mats.',
-      'Conclusion and industrial angle: convergent β-glucan chemistry, divergent supramolecular machinery. The review also discusses metabolic-engineering options — cellulose-synthase overexpression (0.5 → 1.0 mmol g⁻¹ DCW h⁻¹ in an in-silico Komagataeibacter nataicola model) and carbon-flux redirection — for cosmetics, biofuels, bioplastics, textiles and paper.',
+      'Bacterial architecture: the bcsABCD trans-envelope system of *Komagataeibacter xylinus*. BcsA is the inner-membrane glycosyltransferase with a C-terminal PilZ domain; c-di-GMP binding relieves autoinhibition and activates synthesis. BcsB is periplasmic, while BcsC and BcsD guide the emergent chain across the envelope to form pellicles and biofilm mats.',
+      'Conclusion and industrial angle: convergent β-glucan chemistry, divergent supramolecular machinery. The review also discusses metabolic-engineering options — cellulose-synthase overexpression (0.5 → 1.0 mmol g⁻¹ DCW h⁻¹ in an in-silico *Komagataeibacter nataicola* model) and carbon-flux redirection — for cosmetics, biofuels, bioplastics, textiles and paper.',
     ],
     links: [
       { label: 'Mini-review (Google Doc)', href: 'https://docs.google.com/document/d/1H0Wbhcm-r_-yJPKLCFtY-naYcsU978ToC66YPrVQYCk/edit?usp=sharing' },
@@ -403,15 +405,15 @@ export const coursework: CourseWork[] = [
     id: 'fenugreek-lead-rbpt',
     figure: 'Figure 4–6',
     category: 'Semester IV · Cellular Organization and Function Laboratory',
-    title: 'Lead Stress in Fenugreek (Trigonella foenum-graecum)',
+    title: 'Lead Stress in Fenugreek (*Trigonella foenum-graecum*)',
     hook: 'Fenugreek grown under 0–225 ppm lead: germination, seedling growth, pigments and TBARS/MDA, with ANOVA and regression in R and Python.',
-    input: 'Trigonella foenum-graecum (fenugreek) at 0, 75, 150, 225 ppm Pb',
+    input: '*Trigonella foenum-graecum* (fenugreek) at 0, 75, 150, 225 ppm Pb',
     enzyme: 'antioxidant_stress_peroxidase',
     output: 'Morphological + pigment + TBARS dataset: mostly inconclusive; Chl-b, total Chl and carotenoids differ significantly',
     tags: ['Fenugreek', 'Lead stress', 'TBARS', 'ANOVA', 'R/Python'],
     status: 'Laboratory report',
     mechanism: [
-      'Design: fenugreek (Trigonella foenum-graecum) exposed to 0, 75, 150 and 225 ppm Pb in a seed-germination assay and a pot-culture assay (n = 3 biological replicates; 10 technical replicates for morphological measurements).',
+      'Design: fenugreek (*Trigonella foenum-graecum*) exposed to 0, 75, 150 and 225 ppm Pb in a seed-germination assay and a pot-culture assay (n = 3 biological replicates; 10 technical replicates for morphological measurements).',
       'Assays: germination %, root and shoot length (seed germination and pot culture), chlorophyll a, chlorophyll b, total chlorophyll and carotenoid content, plus lipid peroxidation by TBARS (MDA) in leaf/cotyledon tissue; mean ± SD, one-way ANOVA and linear regression were done in Google Sheets and R/Python (matplotlib, ggplot2).',
       'Results: most morphological comparisons and MDA were statistically inconclusive — germination, root/shoot length and TBARS showed no significant differences, and MDA had no significant linear trend across 0–225 ppm (p = 0.699 / 0.6995). Chlorophyll b (p = 0.0177), total chlorophyll (p = 0.0413) and carotenoids (p = 0.00207) did differ, while Chl-a was not significant (p = 0.877); the report flags inconsistent absorbance handling at 150 ppm and calls for tighter standardisation and more trials.',
       'Learning outcome: the report’s main conclusion is methodological — the limits of a small concentration range and replicate variance, and the importance of standardised assays before drawing Pb-toxicity conclusions for fenugreek.',
@@ -474,18 +476,7 @@ export const coursework: CourseWork[] = [
 
 export const reactions: Reaction[] = [
   {
-    date: 'Ongoing',
-    period: '2026 — Present',
-    kind: 'Project',
-    title: 'Jatamansi Interactomics',
-    org: 'Independent research project · GitHub: Yogesh-SN/jatamansi-interactomics',
-    enzyme: 'admet_prioritization_transferase',
-    outcome:
-      'Network-pharmacology pipeline for Nardostachys jatamansi bioactives in epilepsy: 311-compound database built, ADMET tiering complete (73 Tier A candidates), and stage 5 under way — GEO screening complete with 650 Series reduced to 36 RNA-seq studies; per-study DESeq2 next, while target prediction, networks and docking remain planned.',
-    skills: ['Python', 'RDKit', 'ADMET-AI', 'PubChem PUG REST', 'GEO screening'],
-    projectId: 'jatamansi-interactomics',
-  },
-  {
+    id: 'nanobios-research-intern',
     date: 'Apr — May 2026',
     period: '2026',
     kind: 'Research',
@@ -497,6 +488,7 @@ export const reactions: Reaction[] = [
     skills: ['Nanoparticles', 'DLS', 'Lyophilisation', 'Rheology', 'Nanogels'],
   },
   {
+    id: 'biozone-blue-roses',
     date: '2026 — 2027',
     period: '2026–27',
     kind: 'Awards & Leadership',
@@ -510,49 +502,14 @@ export const reactions: Reaction[] = [
     imageCaption:
       'Conventional roses vs the engineered blue-violet “Applause” rose — from the Biozone seminar presentation.',
     abstract: [
-      'Suntory/Florigene’s “Applause” rose produces delphinidin — absent from natural roses — by re-routing anthocyanin flux: heterologous F3′5′H and 5AT with DFR suppression via binary vectors, delivered through Agrobacterium-mediated transformation of stem-internode explants and tissue-culture regeneration. The pSPB919 construct (“Lavande”) won on delphinidin content against petal hue.',
+      'Suntory/Florigene’s “Applause” rose produces delphinidin — absent from natural roses — by re-routing anthocyanin flux: heterologous F3′5′H and 5AT with DFR suppression via binary vectors, delivered through *Agrobacterium*-mediated transformation of stem-internode explants and tissue-culture regeneration. The pSPB919 construct (“Lavande”) won on delphinidin content against petal hue.',
       'The blue is qualified: delphinidin production alone does not give true blue, because acidic vacuolar pH and native co-pigments keep the phenotype violet/mauve. Biosafety assessment found the GM lines are periclinal chimeras — transgenes do not reach the L2 layer, so no transgene transmission via pollen — with no enhanced fecundity, persistence or soil-microbiome effects in field trials.',
       'Commercially it is a boutique product: roughly 14 years of R&D plus 4 years of biosafety/regulatory work before 2009 sales, at about $20–35 per stem. Proposed upgrades toward bluer petals include RcNHX2 overexpression to raise vacuolar pH and vacuolar iron transporters (VITs) to increase metal-ion availability for bathochromic shifting.',
     ],
     links: [{ label: 'Presentation (Canva)', href: 'https://canva.link/z6w3omh3secfg2g' }],
   },
   {
-    date: 'Ongoing',
-    period: '2025 — Present',
-    kind: 'Project',
-    title: 'Review Article on Plant & Alternative Proteins',
-    org: 'Scientific writing project',
-    enzyme: 'literature_synthesis_ligase',
-    outcome:
-      'Writing a review article surveying plant and alternative protein sources, production challenges and sustainability context.',
-    skills: ['Literature synthesis', 'Scientific writing'],
-    projectId: 'alternative-proteins-review',
-  },
-  {
-    date: 'Ongoing',
-    period: '2025 — Present',
-    kind: 'Project',
-    title: 'Genome-Scale Metabolic Modelling (Cyanobacteria)',
-    org: 'Research project',
-    enzyme: 'metabolic_flux_transferase',
-    outcome:
-      'Constraint-based (COBRApy/FBA) modelling of cyanobacterial metabolism to predict fluxes and prioritise interventions.',
-    skills: ['GSMM', 'COBRApy', 'Systems biology'],
-    projectId: 'cyanobacteria-gsmm',
-  },
-  {
-    date: 'Future',
-    period: 'Planned',
-    kind: 'Project',
-    title: 'Cyanidin → Delphinidin Enzyme Engineering',
-    org: 'Future project (planned)',
-    enzyme: 'protein_engineering_transferase',
-    outcome:
-      'Planned protein-engineering project from a Biozone seminar question: can an enzyme be engineered to convert cyanidin to delphinidin? In-silico route planned (ChEMBL, AlphaFill heme placement, PyRx docking) — nothing run yet.',
-    skills: ['Protein engineering', 'Enzyme design', 'Molecular docking'],
-    projectId: 'protein-engineering-problem',
-  },
-  {
+    id: 'c2s2-glp1r-internship',
     date: 'Ongoing',
     period: 'C2S2',
     kind: 'Research',
@@ -565,6 +522,7 @@ export const reactions: Reaction[] = [
     projectId: 'glp1r-internship',
   },
   {
+    id: 'dean-student-welfare-treasurer',
     date: 'Sep 2025 — Present',
     period: '2025 — Present',
     kind: 'Awards & Leadership',
@@ -576,6 +534,7 @@ export const reactions: Reaction[] = [
     skills: ['Financial reporting', 'Event operations', 'Leadership'],
   },
   {
+    id: 'biozone-methane-inhibition',
     date: '2025 — 2026',
     period: '2025–26',
     kind: 'Awards & Leadership',
@@ -589,13 +548,14 @@ export const reactions: Reaction[] = [
     imageCaption:
       '3-Nitrooxypropanol and its competitive inhibition of methyl-coenzyme M reductase (docking panels and structure; Duin et al., 2016) — from the Biozone seminar presentation.',
     abstract: [
-      'Framed against food-system greenhouse gases (CH₄ carries a 100-year GWP of 25–28), the talk traced enteric methane to rumen methanogens — Methanobrevibacter dominant at ~63% — whose methyl-coenzyme M reductase (coenzyme F430-dependent) catalyses the final, rate-limiting step of methanogenesis.',
-      '3-NOP is a competitive inhibitor of that enzyme (docking and in-vitro work on Methanothermobacter marburgensis isoenzyme I). Animal studies report methane production, yield and intensity reductions of roughly 31–33% (≈32.7%, 30.9% and 32.6%) with no significant long-term effect on dry-matter intake, body weight or body condition, and numerically higher milkfat and milk protein — energy redirected toward milk rather than lost as methane.',
+      'Framed against food-system greenhouse gases (CH₄ carries a 100-year GWP of 25–28), the talk traced enteric methane to rumen methanogens — *Methanobrevibacter* dominant at ~63% — whose methyl-coenzyme M reductase (coenzyme F430-dependent) catalyses the final, rate-limiting step of methanogenesis.',
+      '3-NOP is a competitive inhibitor of that enzyme (docking and in-vitro work on *Methanothermobacter marburgensis* isoenzyme I). Animal studies report methane production, yield and intensity reductions of roughly 31–33% (≈32.7%, 30.9% and 32.6%) with no significant long-term effect on dry-matter intake, body weight or body condition, and numerically higher milkfat and milk protein — energy redirected toward milk rather than lost as methane.',
       'The case was mapped onto BioE3’s Environment (primary) and Economy (secondary) pillars. The stated caveat: the evidence is Western-centric (mostly Holstein–Friesian dairy cows), so breed- and diet-specific validation in Indian cattle, with integrated metagenomics/metabolomics, is still needed.',
     ],
     links: [{ label: 'Presentation (Canva)', href: 'https://canva.link/gptyqkhou5ddl83' }],
   },
   {
+    id: 'actrec-cancer-cytogenetics',
     date: 'Jun 2025',
     period: '2025',
     kind: 'Research',
@@ -607,6 +567,7 @@ export const reactions: Reaction[] = [
     skills: ['G-banding', 'Karyotyping', 'FISH', 'Ikaros'],
   },
   {
+    id: 'kore-laboratory-intern',
     date: 'May — Jun 2025',
     period: '2025',
     kind: 'Research',
@@ -614,37 +575,14 @@ export const reactions: Reaction[] = [
     org: 'Kore Additive Manufacturing & Medical Reconstruction (1 month)',
     enzyme: 'microbiology_technique_kinase',
     outcome:
-      'Performed core microbiology techniques: culture handling, identification of E. coli and S. aureus, biochemical tests and disc-diffusion assays; assisted in anatomical and biomaterial studies.',
+      'Performed core microbiology techniques: culture handling, identification of *Escherichia coli* (*E. coli*) and *Staphylococcus aureus* (*S. aureus*), biochemical tests and disc-diffusion assays; assisted in anatomical and biomaterial studies.',
     skills: ['Microbial culture', 'Biochemical tests', 'Disc diffusion'],
-  },
-  {
-    date: 'Project',
-    period: '2024 — 2026',
-    kind: 'Project',
-    title: 'EgVIT1 Structural Analysis & Targeted Mutagenesis',
-    org: 'Bioinformatics project (PDB 6IU3)',
-    enzyme: 'structural_modeling_kinase',
-    outcome:
-      'Analysed the Eucalyptus grandis vacuolar iron transporter EgVIT1 and modelled six targeted mutations (E102Q, M149A, D43N, M80A and doubles) investigating metal-ion binding — M149A locally remodelled the binding site (0.250 Å local RMSD) with higher predicted Zn²⁺/Fe²⁺ docking scores — with potential application in blue rose pigmentation.',
-    skills: ['Structural analysis', 'In-silico mutagenesis', 'PyMOL'],
-    projectId: 'egvit1',
-  },
-  {
-    date: 'Project',
-    period: '2024 — 2026',
-    kind: 'Project',
-    title: 'Pseudoalteromonas haloplanktis Genome Annotation',
-    org: 'Bioinformatics project',
-    enzyme: 'genome_annotation_polymerase',
-    outcome:
-      'Annotated and analysed the genome to characterise metabolic pathways and biotechnological potential, including vitamin B12 production, metabolic engineering and cold-active enzymes.',
-    skills: ['Genome annotation', 'KEGG', 'Pathway analysis'],
-    projectId: 'pseudoalteromonas-genome',
   },
 ];
 
 export const benchNotes = [
   {
+    id: 'jatamansi-geo-screen',
     date: 'Dec 2026',
     label: 'latest_addition',
     title: 'Jatamansi stage 5: GEO screening complete — 650 Series → 36 studies',
@@ -652,6 +590,7 @@ export const benchNotes = [
     projectId: 'jatamansi-interactomics',
   },
   {
+    id: 'nptel-metabolic-engineering',
     date: 'Coursework',
     label: 'metabolic_engineering_topper',
     title: 'NPTEL Metabolic Engineering (IIT Kharagpur) — topper',
@@ -659,6 +598,7 @@ export const benchNotes = [
     projectId: 'cyanobacteria-gsmm',
   },
   {
+    id: 'plant-protein-review',
     date: 'In preparation',
     label: 'now_writing',
     title: 'Review article on plant & alternative proteins',

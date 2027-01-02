@@ -1,11 +1,20 @@
 ---
+import SiteSearch from './SiteSearch.vue';
+import type { SearchDoc } from '../lib/search';
+
+interface Props {
+  searchIndex: SearchDoc[];
+}
+
+const { searchIndex } = Astro.props;
+
 const links = [
   { href: '#overview', label: 'Overview' },
   { href: '#projects', label: 'Projects' },
   { href: '#coursework', label: 'Course Work' },
   { href: '#reactions', label: 'Reactions' },
   { href: '#notes', label: 'Bench Notes' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#contact', label: 'Correspondence' },
 ];
 ---
 
@@ -17,6 +26,7 @@ const links = [
     <nav class="nav-desktop" aria-label="Primary">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
+    <SiteSearch docs={searchIndex} client:load />
     <details class="mobile-menu">
       <summary aria-label="Toggle menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -35,19 +45,24 @@ const links = [
     box-shadow: 0 1px 3px rgba(11, 79, 138, .25);
   }
   .header-inner {
-    max-width: 72rem; margin: 0 auto; padding: 0 1.5rem;
+    max-width: 80rem; margin: 0 auto; padding: 0 1rem;
     height: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     position: relative;
   }
   .brand {
+    flex: 0 0 auto;
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    font-size: 1rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
     color: rgba(255,255,255,.95); text-decoration: none; white-space: nowrap;
   }
   .brand:hover { color: #fff; }
   .brand-sep { color: rgba(255,255,255,.5); margin: 0 .25rem; }
   .brand-ed { color: var(--cream); }
-  .nav-desktop { display: flex; gap: 1.5rem; font-family: 'Inter Variable', Inter, sans-serif; font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+  .nav-desktop {
+    display: flex; align-items: center; gap: clamp(.8rem, 1.4vw, 1.4rem);
+    font-family: 'Inter Variable', Inter, sans-serif; font-size: .72rem; font-weight: 500;
+    letter-spacing: .07em; text-transform: uppercase; white-space: nowrap;
+  }
   .nav-desktop a { color: rgba(255,255,255,.85); text-decoration: none; }
   .nav-desktop a:hover { color: var(--cream); }
   .mobile-menu { display: none; }
@@ -61,7 +76,13 @@ const links = [
   }
   .mobile-menu nav a { color: rgba(255,255,255,.9); text-decoration: none; padding: .45rem 0; }
   @media (max-width: 640px) {
+    .header-inner { gap: .65rem; }
     .nav-desktop { display: none; }
     .mobile-menu { display: block; }
+    .brand { font-size: .92rem; letter-spacing: .11em; }
+  }
+  @media (max-width: 390px) {
+    .header-inner { padding: 0 1rem; gap: .5rem; }
+    .brand { font-size: .82rem; letter-spacing: .08em; }
   }
 </style>
